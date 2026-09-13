@@ -21,7 +21,6 @@ function App() {
       <main className="main-content">
         <header className="topbar">
           <span className="topbar-title">Painel de Controle Principal</span>
-          <span>Funcionário: <strong>Admin</strong></span>
         </header>
 
         <div className="content-body">
