@@ -1,0 +1,95 @@
+.servicos-titulo {
+  margin-bottom: 20px;
+  color: #000000;
+}
+
+.servicos-layout {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.servicos-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  flex: 1;
+  min-width: 300px;
+}
+
+.servicos-form h3 { color: #2c3e50; }
+
+.servicos-form select,
+.servicos-form input,
+.servicos-form textarea {
+  padding: 12px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.servicos-form button {
+  background: #e67e22; /* Laranja da oficina */
+  color: #fff;
+  padding: 14px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.servicos-lista-container {
+  flex: 2;
+  min-width: 300px;
+}
+
+.servicos-lista-container h3 { color: #2c3e50; }
+
+.servicos-lista {
+  list-style: none;
+  margin-top: 15px;
+  padding: 0;
+}
+
+.sem-servicos { color: #999; }
+
+.servico-item {
+  background: #f8f9fa;
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  border-left: 4px solid #e67e22;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  position: relative;
+}
+
+.servico-item strong {
+  font-size: 1.1rem;
+  color: #2c3e50;
+}
+
+.servico-item p {
+  margin: 10px 0;
+  color: #555;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.servico-item small {
+  color: #7f8c8d;
+  font-weight: bold;
+}
+
+.status-badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: #f1c40f;
+  color: #000;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
