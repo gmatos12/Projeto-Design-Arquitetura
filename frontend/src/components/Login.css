@@ -1,0 +1,89 @@
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #ffffff; /* Fundo totalmente branco */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.login-form {
+  padding: 3rem 2.5rem;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08); /* Sombra mais leve */
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  border: 1px solid #6b6868a2; /* Borda para separar o card do fundo branco */
+}
+
+.login-logo {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.login-subtitle {
+  color: #666;
+  margin-bottom: 2rem;
+  font-size: 0.95rem;
+}
+
+.login-input-group {
+  margin-bottom: 1.2rem;
+  text-align: left;
+}
+
+.login-input-group label {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: #444;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.login-input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1.5px solid #6e6c6cb4;
+  border-radius: 6px;
+  font-size: 1rem;
+  color: #333; /* Força a cor do texto digitado ser escura */
+  background-color: #fff;
+  box-sizing: border-box;
+  transition: border-color 0.3s;
+}
+
+.login-input:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+.login-error {
+  color: #d93025;
+  background-color: #fce8e6;
+  padding: 0.6rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  margin-bottom: 1.2rem;
+  border: 1px solid #fad2cf;
+}
+
+.login-button {
+  width: 100%;
+  padding: 0.85rem;
+  background-color: #0056b3;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1.05rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.login-button:hover {
+  background-color: #004494;
+}
