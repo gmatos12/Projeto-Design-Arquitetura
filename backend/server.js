@@ -1,20 +1,20 @@
 const express = require('express');
-const cors = require('cors'); 
+const cors = require('cors');
 
-// 1. Importação das Rotas 
+// Importação das Rotas
 const clienteRoutes = require('./routes/clienteRoutes');
+const agendamentoRoutes = require('./routes/agendamentoRoutes'); // LINHA NOVA
 
 const app = express();
 
-// 2. Configurações essenciais (Middlewares)
 app.use(cors());
-app.use(express.json()); // Permite que o Node entenda JSON do React
+app.use(express.json());
 
-// 3. Delegação de Rotas
-// Qualquer requisição que chegar em /api/clientes será enviada para o clienteRoutes
+//Delegação de Rotas
 app.use('/api/clientes', clienteRoutes);
+app.use('/api/agendamentos', agendamentoRoutes); // LINHA NOVA
 
-// 4. Ligando o Servidor 
+// Ligando o Servidor
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`Servidor rodando na porta ${PORT}`);
