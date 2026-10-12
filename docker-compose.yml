@@ -1,4 +1,4 @@
-version: '3.8'
+
 services:
   db:
     image: postgres:15
@@ -48,6 +48,12 @@ services:
     command: sh -c "npm install && npx nodemon server.js"
     ports:
       - "3000:3000"
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: admin
+      DB_PASSWORD: adminpassword
+      DB_NAME: oficina_db
     depends_on:
       - db
 
