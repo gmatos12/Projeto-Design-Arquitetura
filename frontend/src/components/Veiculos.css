@@ -1,0 +1,140 @@
+.veiculos-titulo {
+  margin-bottom: 20px;
+  color: #000;
+}
+
+.veiculos-layout {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.veiculos-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  flex: 1;
+  min-width: 280px;
+}
+
+.veiculos-form h3,
+.veiculos-lista-container h3 {
+  color: #2c3e50;
+}
+
+.veiculos-form input,
+.veiculos-form select {
+  padding: 12px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  width: 100%;
+  background-color: white;
+  font-size: 0.95rem;
+}
+
+.veiculos-form label {
+  color: #2c3e50;
+  font-weight: 600;
+}
+
+.veiculos-form button {
+  background-color: #3498db;
+  color: white;
+  padding: 14px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.veiculos-form button:hover {
+  background-color: #2980b9;
+}
+
+.veiculos-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.veiculos-lista-container {
+  flex: 2;
+  min-width: 280px;
+}
+
+.veiculos-lista {
+  list-style: none;
+  padding: 0;
+  margin-top: 15px;
+}
+
+.veiculo-item {
+  background: #f8f9fa;
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  border-left: 4px solid #2ecc71;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.veiculo-item strong {
+  display: block;
+  color: #2c3e50;
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+
+.veiculo-item span {
+  display: block;
+  color: #555;
+  font-size: 0.9rem;
+  margin-top: 5px;
+}
+
+.sem-veiculos {
+  margin-top: 15px;
+  color: #999;
+}
+
+.veiculos-erro {
+  color: #b42318;
+  background: #fce8e6;
+  padding: 10px;
+  border-radius: 4px;
+}
+
+.veiculos-sucesso {
+  color: #176b36;
+  background: #e6f4ea;
+  padding: 10px;
+  border-radius: 4px;
+}
+
+
+/* Cores dos campos do formulário */
+.veiculos-form input,
+.veiculos-form select {
+  background-color: #ffffff;
+  color: #222222;
+  border: 1px solid #cccccc;
+}
+
+/* Cor das opções do select */
+.veiculos-form select option {
+  background-color: #ffffff;
+  color: #222222;
+}
+
+/* Destaque ao selecionar um campo */
+.veiculos-form input:focus,
+.veiculos-form select:focus {
+  outline: 2px solid #3498db;
+  outline-offset: 1px;
+  border-color: #3498db;
+}
+
+/* Cor dos textos de exemplo */
+.veiculos-form input::placeholder {
+  color: #777777;
+  opacity: 1;
+}
