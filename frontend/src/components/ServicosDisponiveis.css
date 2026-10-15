@@ -1,60 +1,105 @@
-.servicos-disponiveis-titulo {
-  margin-bottom: 12px;
-  color: #000000;
+.servicos-disponiveis-layout {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
 }
 
-.servicos-disponiveis-descricao {
-  color: #555;
-  margin-bottom: 25px;
-}
-
-.servicos-disponiveis-lista {
+.servicos-disponiveis-form {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 15px;
+  flex: 1;
+  min-width: 280px;
 }
 
-.servicos-disponiveis-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
-
-  background: #f8f9fa;
-  padding: 18px;
-  border-radius: 6px;
-  border-left: 4px solid #3498db;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-}
-
-.servicos-disponiveis-info strong {
-  display: block;
+.servicos-disponiveis-form h3,
+.servicos-disponiveis-lista-container h3 {
   color: #2c3e50;
-  font-size: 1.1rem;
 }
 
-.servicos-disponiveis-info span {
-  display: block;
-  margin-top: 5px;
-  color: #777;
-  font-size: 0.9rem;
+.servicos-disponiveis-form label {
+  color: #555;
+  font-weight: 500;
 }
 
-.servicos-disponiveis-preco {
-  color: #27ae60;
-  font-weight: bold;
-  font-size: 1.2rem;
-}
-
-.servicos-disponiveis-aviso {
-  color: #777;
-}
-
-.servicos-disponiveis-erro {
-  background: #fce8e6;
-  color: #a12622;
+.servicos-disponiveis-form input {
   padding: 12px;
-  border: 1px solid #fad2cf;
   border-radius: 4px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+}
+
+.servicos-disponiveis-form button {
+  background: #3498db;
+  color: white;
+  padding: 14px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.servicos-disponiveis-form button:hover {
+  background: #2980b9;
+}
+
+.servicos-disponiveis-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.servicos-disponiveis-lista-container {
+  flex: 2;
+  min-width: 280px;
+}
+
+.servicos-disponiveis-lista-container h3 {
+  margin-bottom: 15px;
+}
+
+.servicos-disponiveis-sucesso {
+  background: #e6f4ea;
+  color: #176b38;
+  border: 1px solid #b7dfc5;
+  padding: 12px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+}
+
+.servicos-disponiveis-acoes {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.servicos-disponiveis-acoes button {
+  padding: 9px 12px;
+  border: none;
+  border-radius: 4px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.servicos-disponiveis-acoes button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.servicos-btn-editar {
+  background: #f39c12;
+}
+
+.servicos-btn-excluir {
+  background: #dc3545;
+}
+
+.servicos-disponiveis-form .servicos-btn-cancelar {
+  background: #7f8c8d;
+}
+
+.servicos-disponiveis-form .servicos-btn-cancelar:hover {
+  background: #626f70;
 }
