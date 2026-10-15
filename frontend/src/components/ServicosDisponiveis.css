@@ -1,0 +1,60 @@
+.servicos-disponiveis-titulo {
+  margin-bottom: 12px;
+  color: #000000;
+}
+
+.servicos-disponiveis-descricao {
+  color: #555;
+  margin-bottom: 25px;
+}
+
+.servicos-disponiveis-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.servicos-disponiveis-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+
+  background: #f8f9fa;
+  padding: 18px;
+  border-radius: 6px;
+  border-left: 4px solid #3498db;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.servicos-disponiveis-info strong {
+  display: block;
+  color: #2c3e50;
+  font-size: 1.1rem;
+}
+
+.servicos-disponiveis-info span {
+  display: block;
+  margin-top: 5px;
+  color: #777;
+  font-size: 0.9rem;
+}
+
+.servicos-disponiveis-preco {
+  color: #27ae60;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.servicos-disponiveis-aviso {
+  color: #777;
+}
+
+.servicos-disponiveis-erro {
+  background: #fce8e6;
+  color: #a12622;
+  padding: 12px;
+  border: 1px solid #fad2cf;
+  border-radius: 4px;
+}
