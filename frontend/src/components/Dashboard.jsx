@@ -58,11 +58,14 @@ function Dashboard() {
 
   const hoje = new Date();
   const chaveHoje = chaveDaData(hoje);
-  const agendamentosHoje = agendamentos
+  const agendamentosAtivos = agendamentos.filter(
+    agendamento => agendamento.status !== 'FINALIZADO'
+  );
+  const agendamentosHoje = agendamentosAtivos
     .filter(agendamento => chaveDaData(dataDoAgendamento(agendamento)) === chaveHoje)
     .sort((a, b) => dataDoAgendamento(a) - dataDoAgendamento(b));
 
-  const agendamentosPorDia = agendamentos.reduce((grupos, agendamento) => {
+  const agendamentosPorDia = agendamentosAtivos.reduce((grupos, agendamento) => {
     const data = dataDoAgendamento(agendamento);
     if (Number.isNaN(data.getTime())) return grupos;
 

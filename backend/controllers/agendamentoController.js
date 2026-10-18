@@ -12,6 +12,16 @@ const listarAgendamentos = async (req, res) => {
   }
 };
 
+const listarAgendamentosFinalizados = async (req, res) => {
+  try {
+    const agendamentos = await agendamentoModel.getAgendamentosFinalizados();
+    return res.status(200).json(agendamentos);
+  } catch (error) {
+    console.error('Erro ao buscar agendamentos finalizados:', error);
+    return res.status(500).json({ error: 'Erro ao buscar serviços finalizados.' });
+  }
+};
+
 const adicionarAgendamento = async (req, res) => {
   const { cliente_id, veiculo_id, mecanico_id, detalhes_tecnicos, data_hora } = req.body;
   try {
@@ -128,6 +138,7 @@ const atualizarStatusAgendamento = async (req, res) => {
 
 module.exports = {
   listarAgendamentos,
+  listarAgendamentosFinalizados,
   adicionarAgendamento,
   editarAgendamento,
   excluirAgendamento,

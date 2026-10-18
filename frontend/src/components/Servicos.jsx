@@ -67,6 +67,10 @@ function Servicos() {
     return dataLocal.toISOString().slice(0, 16);
   };
 
+  const agendamentosAtivos = agendamentos.filter(
+    agendamento => agendamento.status !== 'FINALIZADO'
+  );
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setErro('');
@@ -277,9 +281,11 @@ function Servicos() {
         <div className="servicos-lista-container">
           <h3>Próximos Serviços</h3>
           <ul className="servicos-lista">
-            {agendamentos.length === 0 && <p className="sem-servicos">Nenhum serviço agendado no momento.</p>}
+            {agendamentosAtivos.length === 0 && (
+              <p className="sem-servicos">Nenhum serviço ativo no momento.</p>
+            )}
             
-            {agendamentos.map(ag => {
+            {agendamentosAtivos.map(ag => {
               const mecanico = mecanicos.find(
                 item => String(item.id) === String(ag.mecanico_id)
               );
