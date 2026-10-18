@@ -19,6 +19,13 @@
 
 .servicos-form h3 { color: #2c3e50; }
 
+.servicos-form label {
+  color: #3c4942;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: -8px;
+}
+
 .servicos-form select,
 .servicos-form input,
 .servicos-form textarea {
@@ -75,21 +82,94 @@
   color: #555;
   font-size: 0.95rem;
   line-height: 1.4;
+  font-weight: bold;
 }
 
 .servico-item small {
-  color: #7f8c8d;
+  color: #555;
+  font-size: 0.90rem;
+   line-height: 1.4;
   font-weight: bold;
 }
 
-.status-badge {
+.status-select {
   position: absolute;
   top: 15px;
   right: 15px;
-  background: #f1c40f;
-  color: #000;
+  max-width: 145px;
+  min-height: 30px;
   padding: 4px 8px;
-  border-radius: 12px;
+  border: 1px solid transparent;
+  border-radius: 20px;
   font-size: 0.75rem;
-  font-weight: bold;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.status-select.status-agendado {
+  color: #7a5c08;
+  background: #fff4ce;
+  border-color: #f1dda0;
+}
+
+.status-select.status-em-andamento {
+  color: #285d86;
+  background: #e5f2fb;
+  border-color: #c3dfef;
+}
+
+.status-select.status-finalizado {
+  color: #32644b;
+  background: #e6f3e9;
+  border-color: #c9e3cf;
+}
+
+.status-select:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.agendamento-acoes {
+  margin-top: 14px;
+}
+
+.agendamento-acoes button {
+  min-height: 34px;
+  padding: 0 12px;
+  color: #fff;
+  font-size: 0.84rem;
+  font-weight: 650;
+  border: 0;
+  border-radius: 4px;
+}
+
+.agendamentos-btn-editar {
+  background: #bb7139;
+}
+
+.agendamentos-btn-excluir {
+  background: #a64c43;
+}
+
+.agendamento-acoes button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.servicos-mensagem {
+  padding: 10px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.servicos-mensagem.erro {
+  color: #a12622;
+  background: #fce8e6;
+  border: 1px solid #fad2cf;
+}
+
+.servicos-mensagem.sucesso {
+  color: #176b38;
+  background: #e6f4ea;
+  border: 1px solid #b7dfc5;
 }
