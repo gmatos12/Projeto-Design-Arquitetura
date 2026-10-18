@@ -58,6 +58,8 @@ function Clientes() {
   const [email, setEmail] = useState('');
   const [cpf, setCpf] = useState('');
   const [erroValidacao, setErroValidacao] = useState('');
+  const [idEditando, setIdEditando] = useState(null);
+  const [excluindoId, setExcluindoId] = useState(null);
 
   const carregarClientes = async () => {
     try {
@@ -72,6 +74,14 @@ function Clientes() {
   useEffect(() => {
     carregarClientes();
   }, []);
+
+  const limparFormulario = () => {
+    setNome('');
+    setTelefone('');
+    setEmail('');
+    setCpf('');
+    setIdEditando(null);
+  };
 
   // --- MÁSCARAS AUTOMÁTICAS (Formata enquanto digita no input) ---
   const handleTelefoneChange = (e) => {
@@ -116,22 +126,65 @@ function Clientes() {
       const cpfLimpo = cpf.replace(/\D/g, '');
       const telefoneLimpo = telefone.replace(/\D/g, '');
 
-      const resposta = await fetch('http://localhost:3000/api/clientes', {
-        method: 'POST',
+      const editando = idEditando !== null;
+      const resposta = await fetch(
+        editando
+          ? `http://localhost:3000/api/clientes/${idEditando}`
+          : 'http://localhost:3000/api/clientes',
+        {
+        method: editando ? 'PUT' : 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ nome, telefone: telefoneLimpo, email, cpf: cpfLimpo })
-      });
+        }
+      );
+      const dados = await resposta.json().catch(() => ({}));
       
       if (resposta.ok) {
-        alert('Cliente cadastrado com sucesso!');
-        setNome(''); setTelefone(''); setEmail(''); setCpf('');
-        carregarClientes();
+        setErroValidacao('');
+        limparFormulario();
+        await carregarClientes();
       } else {
-        setErroValidacao('Erro ao cadastrar. O CPF ou e-mail já existem no sistema.');
+        setErroValidacao(dados.error || 'Não foi possível salvar o cliente.');
       }
     } catch (erro) {
       console.error('Erro ao enviar dados:', erro);
       setErroValidacao('Erro de conexão com o servidor.');
+    }
+  };
+
+  const editarCliente = (cliente) => {
+    setIdEditando(cliente.id);
+    setNome(cliente.nome);
+    setTelefone(formatarTelefoneVisual(cliente.telefone));
+    setEmail(cliente.email || '');
+    setCpf(formatarCpfVisual(cliente.cpf));
+    setErroValidacao('');
+  };
+
+  const excluirCliente = async (cliente) => {
+    if (!window.confirm(`Deseja realmente excluir o cliente "${cliente.nome}"?`)) {
+      return;
+    }
+
+    setErroValidacao('');
+    setExcluindoId(cliente.id);
+
+    try {
+      const resposta = await fetch(`http://localhost:3000/api/clientes/${cliente.id}`, {
+        method: 'DELETE'
+      });
+      const dados = await resposta.json().catch(() => ({}));
+
+      if (!resposta.ok) {
+        throw new Error(dados.error || 'Não foi possível excluir o cliente.');
+      }
+
+      if (idEditando === cliente.id) limparFormulario();
+      await carregarClientes();
+    } catch (erro) {
+      setErroValidacao(erro.message);
+    } finally {
+      setExcluindoId(null);
     }
   };
 
@@ -141,7 +194,7 @@ function Clientes() {
       
       <div className="clientes-layout">
         <form onSubmit={handleSubmit} className="clientes-form">
-          <h3>Novo Cliente</h3>
+          <h3>{idEditando !== null ? 'Editar Cliente' : 'Novo Cliente'}</h3>
           <input type="text" placeholder="Nome Completo" value={nome} onChange={e => setNome(e.target.value)} required />
           
           <input type="text" placeholder="Telefone" value={telefone} onChange={handleTelefoneChange} required />
@@ -149,12 +202,17 @@ function Clientes() {
           <input type="text" placeholder="CPF" value={cpf} onChange={handleCpfChange} required />
           
           {erroValidacao && (
-            <div style={{ color: '#d93025', backgroundColor: '#fce8e6', padding: '10px', borderRadius: '4px', marginBottom: '15px', border: '1px solid #fad2cf', fontSize: '0.9rem', textAlign: 'center' }}>
-              ⚠️ {erroValidacao}
-            </div>
+            <div className="clientes-mensagem erro">{erroValidacao}</div>
           )}
 
-          <button type="submit">Cadastrar Cliente</button>
+          <button type="submit">
+            {idEditando !== null ? 'Salvar Alterações' : 'Cadastrar Cliente'}
+          </button>
+          {idEditando !== null && (
+            <button type="button" className="clientes-btn-cancelar" onClick={limparFormulario}>
+              Cancelar Edição
+            </button>
+          )}
         </form>
 
         <div className="clientes-lista-container">
@@ -164,8 +222,23 @@ function Clientes() {
             
             {clientes.map(cliente => (
               <li key={cliente.id} className="cliente-item">
-                <strong>{cliente.nome}</strong>
-                <span> {formatarTelefoneVisual(cliente.telefone)} |  {cliente.email || 'Sem e-mail'} |  CPF: {formatarCpfVisual(cliente.cpf)}</span>
+                <div className="cliente-info">
+                  <strong>{cliente.nome}</strong>
+                  <span>{formatarTelefoneVisual(cliente.telefone)} | {cliente.email || 'Sem e-mail'} | CPF: {formatarCpfVisual(cliente.cpf)}</span>
+                </div>
+                <div className="cliente-acoes">
+                  <button type="button" className="clientes-btn-editar" onClick={() => editarCliente(cliente)}>
+                    Editar
+                  </button>
+                  <button
+                    type="button"
+                    className="clientes-btn-excluir"
+                    onClick={() => excluirCliente(cliente)}
+                    disabled={excluindoId === cliente.id}
+                  >
+                    {excluindoId === cliente.id ? 'Excluindo...' : 'Excluir'}
+                  </button>
+                </div>
               </li>
             ))}
           </ul>

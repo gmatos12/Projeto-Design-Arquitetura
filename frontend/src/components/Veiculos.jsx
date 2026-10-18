@@ -18,6 +18,8 @@ function Veiculos() {
   const [sucesso, setSucesso] = useState('');
   const [carregando, setCarregando] = useState(true);
   const [salvando, setSalvando] = useState(false);
+  const [idEditando, setIdEditando] = useState(null);
+  const [excluindoId, setExcluindoId] = useState(null);
 
   const carregarDados = async () => {
     setCarregando(true);
@@ -56,6 +58,18 @@ function Veiculos() {
     carregarDados();
   }, []);
 
+  const limparFormulario = () => {
+    setForm({
+      cliente_id: '',
+      placa: '',
+      marca: '',
+      modelo: '',
+      ano: '',
+      km_atual: ''
+    });
+    setIdEditando(null);
+  };
+
   const alterarCampo = (event) => {
     const { name, value } = event.target;
     setForm(anterior => ({
@@ -88,11 +102,15 @@ function Veiculos() {
     setSalvando(true);
 
     try {
-      const resposta = await fetch(`${API}/veiculos`, {
-        method: 'POST',
+      const editando = idEditando !== null;
+      const resposta = await fetch(
+        editando ? `${API}/veiculos/${idEditando}` : `${API}/veiculos`,
+        {
+        method: editando ? 'PUT' : 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(dados)
-      });
+        }
+      );
 
       const resultado = await resposta.json();
 
@@ -100,21 +118,54 @@ function Veiculos() {
         throw new Error(resultado.error || 'Erro ao cadastrar veículo.');
       }
 
-      setForm({
-        cliente_id: '',
-        placa: '',
-        marca: '',
-        modelo: '',
-        ano: '',
-        km_atual: ''
-      });
-
-      setSucesso('Veículo cadastrado com sucesso!');
+      limparFormulario();
+      setSucesso(editando ? 'Veículo atualizado com sucesso!' : 'Veículo cadastrado com sucesso!');
       await carregarDados();
     } catch (error) {
       setErro(error.message);
     } finally {
       setSalvando(false);
+    }
+  };
+
+  const editarVeiculo = (veiculo) => {
+    setIdEditando(veiculo.id);
+    setForm({
+      cliente_id: String(veiculo.cliente_id),
+      placa: veiculo.placa,
+      marca: veiculo.marca,
+      modelo: veiculo.modelo,
+      ano: veiculo.ano ?? '',
+      km_atual: veiculo.km_atual ?? ''
+    });
+    setErro('');
+    setSucesso('');
+  };
+
+  const excluirVeiculo = async (veiculo) => {
+    if (!window.confirm(`Deseja realmente excluir o veículo ${veiculo.placa}?`)) {
+      return;
+    }
+
+    setErro('');
+    setSucesso('');
+    setExcluindoId(veiculo.id);
+
+    try {
+      const resposta = await fetch(`${API}/veiculos/${veiculo.id}`, { method: 'DELETE' });
+      const resultado = await resposta.json();
+
+      if (!resposta.ok) {
+        throw new Error(resultado.error || 'Erro ao excluir veículo.');
+      }
+
+      if (idEditando === veiculo.id) limparFormulario();
+      setSucesso('Veículo excluído com sucesso!');
+      await carregarDados();
+    } catch (error) {
+      setErro(error.message);
+    } finally {
+      setExcluindoId(null);
     }
   };
 
@@ -124,7 +175,7 @@ function Veiculos() {
 
       <div className="veiculos-layout">
         <form className="veiculos-form" onSubmit={cadastrarVeiculo}>
-          <h3>Novo Veículo</h3>
+          <h3>{idEditando !== null ? 'Editar Veículo' : 'Novo Veículo'}</h3>
 
           <label htmlFor="veiculo-cliente">Proprietário</label>
           <select
@@ -193,8 +244,17 @@ function Veiculos() {
           {sucesso && <p className="veiculos-sucesso">{sucesso}</p>}
 
           <button type="submit" disabled={salvando || carregando}>
-            {salvando ? 'Salvando...' : 'Cadastrar Veículo'}
+            {salvando
+              ? 'Salvando...'
+              : idEditando !== null
+                ? 'Salvar Alterações'
+                : 'Cadastrar Veículo'}
           </button>
+          {idEditando !== null && (
+            <button type="button" className="veiculos-btn-cancelar" onClick={limparFormulario} disabled={salvando}>
+              Cancelar Edição
+            </button>
+          )}
         </form>
 
         <section className="veiculos-lista-container">
@@ -221,6 +281,19 @@ function Veiculos() {
                       ? 'Não informada'
                       : `${Number(veiculo.km_atual).toLocaleString('pt-BR')} km`}
                   </span>
+                  <div className="veiculo-acoes">
+                    <button type="button" className="veiculos-btn-editar" onClick={() => editarVeiculo(veiculo)}>
+                      Editar
+                    </button>
+                    <button
+                      type="button"
+                      className="veiculos-btn-excluir"
+                      onClick={() => excluirVeiculo(veiculo)}
+                      disabled={excluindoId === veiculo.id}
+                    >
+                      {excluindoId === veiculo.id ? 'Excluindo...' : 'Excluir'}
+                    </button>
+                  </div>
                 </li>
               ))}
             </ul>

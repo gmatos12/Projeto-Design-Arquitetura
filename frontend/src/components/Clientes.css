@@ -52,6 +52,10 @@
 .sem-clientes { color: #999; }
 
 .cliente-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
   background: #f8f9fa;
   padding: 15px;
   margin-bottom: 10px;
@@ -71,4 +75,59 @@
   color: #555;
   display: block;
   margin-top: 5px;
+}
+
+.cliente-info {
+  min-width: 0;
+}
+
+.cliente-acoes,
+.veiculo-acoes,
+.agendamento-acoes {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+.cliente-acoes button,
+.clientes-form .clientes-btn-cancelar {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 4px;
+  color: #fff;
+  font-weight: 650;
+}
+
+.clientes-btn-editar {
+  background: #bb7139;
+}
+
+.clientes-btn-excluir {
+  background: #a64c43;
+}
+
+.clientes-form .clientes-btn-cancelar {
+  background: #68776e;
+}
+
+.cliente-acoes button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.clientes-mensagem.erro {
+  padding: 10px;
+  color: #a12622;
+  background: #fce8e6;
+  border: 1px solid #fad2cf;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 560px) {
+  .cliente-item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 }

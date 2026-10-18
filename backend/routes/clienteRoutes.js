@@ -5,7 +5,8 @@ const clienteController = require('../controllers/clienteController');
 // Quando acessar GET /api/clientes, chama o controlador de listar
 router.get('/', clienteController.listarClientes);
 
-// Quando acessar POST /api/clientes, chama o controlador de adicionar
 router.post('/', clienteController.adicionarCliente);
+router.put('/:id', clienteController.editarCliente);
+router.delete('/:id', clienteController.excluirCliente);
 
 module.exports = router;

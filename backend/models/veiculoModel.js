@@ -34,4 +34,29 @@ const createVeiculo = async (veiculo) => {
   return resultado.rows[0];
 };
 
-module.exports = { getAllVeiculos, createVeiculo };
+const updateVeiculo = async (id, veiculo) => {
+  const { cliente_id, placa, marca, modelo, ano, km_atual } = veiculo;
+  const resultado = await pool.query(
+    `UPDATE veiculos
+     SET cliente_id = $1, placa = $2, marca = $3, modelo = $4, ano = $5, km_atual = $6
+     WHERE id = $7
+     RETURNING *`,
+    [cliente_id, placa, marca, modelo, ano, km_atual, id]
+  );
+  return resultado.rows[0];
+};
+
+const deleteVeiculo = async (id) => {
+  const resultado = await pool.query(
+    'DELETE FROM veiculos WHERE id = $1 RETURNING id',
+    [id]
+  );
+  return resultado.rows[0];
+};
+
+module.exports = {
+  getAllVeiculos,
+  createVeiculo,
+  updateVeiculo,
+  deleteVeiculo
+};

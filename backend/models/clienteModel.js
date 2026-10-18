@@ -15,4 +15,20 @@ const createCliente = async (nome, cpf, email, telefone) => {
   return result.rows[0];
 };
 
-module.exports = { getAllClientes, createCliente };
+const updateCliente = async (id, nome, cpf, email, telefone) => {
+  const result = await pool.query(
+    'UPDATE clientes SET nome = $1, cpf = $2, email = $3, telefone = $4 WHERE id = $5 RETURNING *',
+    [nome, cpf, email, telefone, id]
+  );
+  return result.rows[0];
+};
+
+const deleteCliente = async (id) => {
+  const result = await pool.query(
+    'DELETE FROM clientes WHERE id = $1 RETURNING id',
+    [id]
+  );
+  return result.rows[0];
+};
+
+module.exports = { getAllClientes, createCliente, updateCliente, deleteCliente };

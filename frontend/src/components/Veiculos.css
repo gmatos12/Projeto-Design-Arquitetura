@@ -91,6 +91,37 @@
   margin-top: 5px;
 }
 
+.veiculo-acoes {
+  margin-top: 12px;
+}
+
+.veiculo-acoes button,
+.veiculos-form .veiculos-btn-cancelar {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 4px;
+  color: #fff;
+  font-weight: 650;
+}
+
+.veiculos-btn-editar {
+  background: #bb7139;
+}
+
+.veiculos-btn-excluir {
+  background: #a64c43;
+}
+
+.veiculos-form .veiculos-btn-cancelar {
+  background: #68776e;
+}
+
+.veiculo-acoes button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
 .sem-veiculos {
   margin-top: 15px;
   color: #999;
