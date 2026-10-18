@@ -24,21 +24,14 @@ CREATE TABLE mecanicos (
     nome VARCHAR(100) NOT NULL
 );
 
--- 4. Tabela de Serviços
-CREATE TABLE servicos (
-    id SERIAL PRIMARY KEY,
-    nome VARCHAR(100) NOT NULL,
-    preco NUMERIC(10, 2) NOT NULL
-);
-
--- 5. Tabela de Peças
+-- 4. Tabela de Peças
 CREATE TABLE pecas (
     id SERIAL PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
     preco NUMERIC(10, 2) NOT NULL
 );
 
--- 6. Tabela Principal de Agendamentos (Ordem de Serviço)
+-- 5. Tabela Principal de Agendamentos (Ordem de Serviço)
 CREATE TABLE agendamentos (
     id SERIAL PRIMARY KEY,
     cliente_id INTEGER REFERENCES clientes(id),
@@ -49,13 +42,7 @@ CREATE TABLE agendamentos (
     status VARCHAR(20) DEFAULT 'AGENDADO'
 );
 
--- 7. Tabelas Auxiliares (Pois 1 agendamento pode ter VÁRIOS serviços e VÁRIAS peças)
-CREATE TABLE agendamento_servicos (
-    agendamento_id INTEGER REFERENCES agendamentos(id) ON DELETE CASCADE,
-    servico_id INTEGER REFERENCES servicos(id),
-    PRIMARY KEY (agendamento_id, servico_id)
-);
-
+-- 6. Tabela auxiliar para peças de cada agendamento
 CREATE TABLE agendamento_pecas (
     agendamento_id INTEGER REFERENCES agendamentos(id) ON DELETE CASCADE,
     peca_id INTEGER REFERENCES pecas(id),

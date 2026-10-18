@@ -6,7 +6,6 @@ const clienteRoutes = require('./routes/clienteRoutes');
 const agendamentoRoutes = require('./routes/agendamentoRoutes'); // LINHA NOVA
 const veiculoRoutes = require('./routes/veiculoRoutes');
 const mecanicoRoutes = require('./routes/mecanicoRoutes');
-const servicoRoutes = require('./routes/servicoRoutes');
 
 const app = express();
 
@@ -18,7 +17,6 @@ app.use('/api/clientes', clienteRoutes);
 app.use('/api/agendamentos', agendamentoRoutes); // LINHA NOVA
 app.use('/api/veiculos', veiculoRoutes);
 app.use('/api/mecanicos', mecanicoRoutes);
-app.use('/api/servicos', servicoRoutes);
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {

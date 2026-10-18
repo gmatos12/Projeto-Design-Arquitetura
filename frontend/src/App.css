@@ -162,16 +162,14 @@
 .main-content .content-body .clientes-layout,
 .main-content .content-body .servicos-layout,
 .main-content .content-body .veiculos-layout,
-.main-content .content-body .mecanicos-layout,
-.main-content .content-body .servicos-disponiveis-layout {
+.main-content .content-body .mecanicos-layout {
   gap: 32px;
 }
 
 .main-content .content-body .clientes-form,
 .main-content .content-body .servicos-form,
 .main-content .content-body .veiculos-form,
-.main-content .content-body .mecanicos-form,
-.main-content .content-body .servicos-disponiveis-form {
+.main-content .content-body .mecanicos-form {
   gap: 13px;
   padding: 20px;
   background: #f7f9f7;
@@ -185,8 +183,7 @@
 .main-content .content-body .servicos-form textarea,
 .main-content .content-body .veiculos-form input,
 .main-content .content-body .veiculos-form select,
-.main-content .content-body .mecanicos-form input,
-.main-content .content-body .servicos-disponiveis-form input {
+.main-content .content-body .mecanicos-form input {
   width: 100%;
   min-height: 43px;
   padding: 10px 12px;
@@ -203,8 +200,7 @@
 .main-content .content-body .servicos-form textarea:focus,
 .main-content .content-body .veiculos-form input:focus,
 .main-content .content-body .veiculos-form select:focus,
-.main-content .content-body .mecanicos-form input:focus,
-.main-content .content-body .servicos-disponiveis-form input:focus {
+.main-content .content-body .mecanicos-form input:focus {
   border-color: #6d9a7f;
   box-shadow: 0 0 0 3px rgba(65, 122, 98, 0.11);
   outline: none;
@@ -213,8 +209,7 @@
 .main-content .content-body .clientes-form button,
 .main-content .content-body .servicos-form button,
 .main-content .content-body .veiculos-form button,
-.main-content .content-body .mecanicos-form button,
-.main-content .content-body .servicos-disponiveis-form button {
+.main-content .content-body .mecanicos-form button {
   min-height: 43px;
   padding: 0 16px;
   color: #fff;
@@ -228,8 +223,7 @@
 .main-content .content-body .clientes-form button:hover,
 .main-content .content-body .servicos-form button:hover,
 .main-content .content-body .veiculos-form button:hover,
-.main-content .content-body .mecanicos-form button:hover,
-.main-content .content-body .servicos-disponiveis-form button:hover {
+.main-content .content-body .mecanicos-form button:hover {
   background: #355d49;
   transform: translateY(-1px);
 }
@@ -237,8 +231,7 @@
 .main-content .content-body .cliente-item,
 .main-content .content-body .servico-item,
 .main-content .content-body .veiculo-item,
-.main-content .content-body .mecanico-item,
-.main-content .content-body .servicos-disponiveis-item {
+.main-content .content-body .mecanico-item {
   margin-bottom: 11px;
   padding: 17px 18px;
   background: #fff;
@@ -262,29 +255,25 @@
   color: #6c7a72;
 }
 
-.main-content .content-body .mecanico-acoes button,
-.main-content .content-body .servicos-disponiveis-acoes button {
+.main-content .content-body .mecanico-acoes button {
   min-height: 34px;
   padding: 0 12px;
   font-size: 0.84rem;
   border-radius: 4px;
 }
 
-.main-content .content-body .mecanicos-btn-editar,
-.main-content .content-body .servicos-btn-editar {
+.main-content .content-body .mecanicos-btn-editar {
   background: #bb7139;
 }
 
-.main-content .content-body .mecanicos-btn-excluir,
-.main-content .content-body .servicos-btn-excluir {
+.main-content .content-body .mecanicos-btn-excluir {
   background: #a64c43;
 }
 
 .main-content .content-body .sem-clientes,
 .main-content .content-body .sem-servicos,
 .main-content .content-body .sem-veiculos,
-.main-content .content-body .sem-mecanicos,
-.main-content .content-body .servicos-disponiveis-aviso {
+.main-content .content-body .sem-mecanicos {
   color: #77847c;
 }
 
@@ -367,8 +356,7 @@
   .main-content .content-body .clientes-form,
   .main-content .content-body .servicos-form,
   .main-content .content-body .veiculos-form,
-  .main-content .content-body .mecanicos-form,
-  .main-content .content-body .servicos-disponiveis-form {
+  .main-content .content-body .mecanicos-form {
     min-width: 100%;
     padding: 16px;
   }
@@ -376,8 +364,7 @@
   .main-content .content-body .clientes-lista-container,
   .main-content .content-body .servicos-lista-container,
   .main-content .content-body .veiculos-lista-container,
-  .main-content .content-body .mecanicos-lista-container,
-  .main-content .content-body .servicos-disponiveis-lista-container {
+  .main-content .content-body .mecanicos-lista-container {
     min-width: 100%;
   }
 }

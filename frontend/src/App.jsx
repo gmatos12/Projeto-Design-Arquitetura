@@ -6,7 +6,6 @@ import Servicos from './components/Servicos';
 import Login from './components/Login';
 import Veiculos from './components/Veiculos';
 import Mecanicos from './components/Mecanicos';
-import ServicosDisponiveis from './components/ServicosDisponiveis';
 
 function App() {
   const [abaAtiva, setAbaAtiva] = useState('inicio');
@@ -26,7 +25,6 @@ function App() {
           <li className={abaAtiva === 'servicos' ? 'sidebar-item ativo' : 'sidebar-item'} onClick={() => setAbaAtiva('servicos')}> Agendar Serviços</li>
           <li className={abaAtiva === 'veiculos' ? 'sidebar-item ativo' : 'sidebar-item'} onClick={() => setAbaAtiva('veiculos')}> Veículos</li>
           <li className={abaAtiva === 'mecanicos' ? 'sidebar-item ativo' : 'sidebar-item'} onClick={() => setAbaAtiva('mecanicos')}>Mecânicos</li>
-          <li className={abaAtiva === 'servicos-disponiveis' ? 'sidebar-item ativo' : 'sidebar-item'} onClick={() => setAbaAtiva('servicos-disponiveis')}>Serviços Disponíveis</li>
         </ul>
       </aside>
 
@@ -48,7 +46,6 @@ function App() {
           {abaAtiva === 'servicos' && <Servicos />}
           {abaAtiva === 'veiculos' && <Veiculos />}
           {abaAtiva === 'mecanicos' && <Mecanicos />}
-          {abaAtiva === 'servicos-disponiveis' && <ServicosDisponiveis />}
         </div>
       </main>
     </div>
