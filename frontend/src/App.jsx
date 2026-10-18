@@ -31,17 +31,14 @@ function App() {
       </aside>
 
       <main className="main-content">
-        {/* Topbar atualizada com flexbox para empurrar o botão para a direita */}
-        <header className="topbar" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0 20px' }}>
+        <header className="topbar">
           <span className="topbar-title">Painel de Controle Principal</span>
-          
-          <button 
+
+          <button
+            className="logout-button"
             onClick={() => setAutenticado(false)}
-            style={{ backgroundColor: '#dc3545', color: 'white', border: 'none', padding: '8px 16px', borderRadius: '6px', cursor: 'pointer', fontWeight: 'bold', transition: '0.2s' }}
-            onMouseOver={(e) => e.target.style.backgroundColor = '#c82333'}
-            onMouseOut={(e) => e.target.style.backgroundColor = '#dc3545'}
           >
-             Sair
+            Sair
           </button>
         </header>
 

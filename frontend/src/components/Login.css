@@ -2,32 +2,36 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
-  background-color: #ffffff; /* Fundo totalmente branco */
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  padding: 24px;
+  background-color: #26343a;
+  background-image: linear-gradient(135deg, rgba(28, 42, 45, 0.97), rgba(48, 71, 61, 0.91)), radial-gradient(#91a595 0.7px, transparent 0.7px);
+  background-size: auto, 18px 18px;
 }
 
 .login-form {
-  padding: 3rem 2.5rem;
-  background: #ffffff;
-  border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08); /* Sombra mais leve */
+  padding: 42px 38px;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 24px 70px rgba(12, 25, 23, 0.28);
   width: 100%;
   max-width: 400px;
   text-align: center;
-  border: 1px solid #6b6868a2; /* Borda para separar o card do fundo branco */
+  border: 1px solid rgba(255, 255, 255, 0.58);
 }
 
 .login-logo {
-  font-size: 1.6rem;
-  font-weight: bold;
-  color: #333;
-  margin-bottom: 0.5rem;
+  color: #2b3933;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 0.65rem;
 }
 
 .login-subtitle {
-  color: #666;
-  margin-bottom: 2rem;
+  color: #77837c;
+  margin-bottom: 2.1rem;
   font-size: 0.95rem;
 }
 
@@ -39,25 +43,26 @@
 .login-input-group label {
   display: block;
   margin-bottom: 0.4rem;
-  color: #444;
+  color: #3c4942;
   font-weight: 600;
   font-size: 0.9rem;
 }
 
 .login-input {
   width: 100%;
-  padding: 0.75rem;
-  border: 1.5px solid #6e6c6cb4;
-  border-radius: 6px;
+  padding: 0.8rem 0.85rem;
+  border: 1px solid #d9e1da;
+  border-radius: 4px;
   font-size: 1rem;
   color: #333; /* Força a cor do texto digitado ser escura */
   background-color: #fff;
   box-sizing: border-box;
-  transition: border-color 0.3s;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .login-input:focus {
-  border-color: #007bff;
+  border-color: #6d9a7f;
+  box-shadow: 0 0 0 3px rgba(65, 122, 98, 0.11);
   outline: none;
 }
 
@@ -65,7 +70,7 @@
   color: #d93025;
   background-color: #fce8e6;
   padding: 0.6rem;
-  border-radius: 6px;
+  border-radius: 4px;
   font-size: 0.9rem;
   margin-bottom: 1.2rem;
   border: 1px solid #fad2cf;
@@ -74,10 +79,10 @@
 .login-button {
   width: 100%;
   padding: 0.85rem;
-  background-color: #0056b3;
+  background-color: #47765f;
   color: white;
   border: none;
-  border-radius: 6px;
+  border-radius: 4px;
   font-size: 1.05rem;
   font-weight: bold;
   cursor: pointer;
@@ -85,5 +90,15 @@
 }
 
 .login-button:hover {
-  background-color: #004494;
+  background-color: #355d49;
+}
+
+@media (max-width: 480px) {
+  .login-form {
+    padding: 34px 24px;
+  }
+
+  .login-logo {
+    font-size: 1.6rem;
+  }
 }
