@@ -3,7 +3,7 @@ const veiculoModel = require('../models/veiculoModel');
 
 const validarId = (id) => /^[1-9]\d*$/.test(String(id));
 
-const prepararVeiculo = ({ cliente_id, placa, marca, modelo, ano, km_atual }) => {
+const prepararVeiculo = ({ cliente_id, placa, marca, modelo, ano, km_atual, cor }) => {
   const placaNormalizada = typeof placa === 'string'
     ? placa.trim().toUpperCase()
     : '';
@@ -13,8 +13,9 @@ const prepararVeiculo = ({ cliente_id, placa, marca, modelo, ano, km_atual }) =>
     !/^[A-Z]{3}[0-9][A-Z0-9][0-9]{2}$/.test(placaNormalizada) ||
     typeof marca !== 'string' || !marca.trim() || marca.trim().length > 50 ||
     typeof modelo !== 'string' || !modelo.trim() || modelo.trim().length > 50 ||
-    (ano != null && (!Number.isInteger(ano) || ano < 1886 || ano > new Date().getFullYear() + 1)) ||
-    (km_atual != null && (!Number.isInteger(km_atual) || km_atual < 0))
+    !Number.isInteger(ano) || ano < 1886 || ano > new Date().getFullYear() + 1 ||
+    (km_atual != null && (!Number.isInteger(km_atual) || km_atual < 0)) ||
+    (cor != null && (typeof cor !== 'string' || cor.trim().length > 40))
   ) {
     return null;
   }
@@ -24,8 +25,9 @@ const prepararVeiculo = ({ cliente_id, placa, marca, modelo, ano, km_atual }) =>
     placa: placaNormalizada,
     marca: marca.trim(),
     modelo: modelo.trim(),
-    ano: ano ?? null,
-    km_atual: km_atual ?? null
+    ano,
+    km_atual: km_atual ?? null,
+    cor: cor?.trim() || null
   };
 };
 

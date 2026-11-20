@@ -17,7 +17,8 @@ CREATE TABLE veiculos (
     marca VARCHAR(50) NOT NULL,
     modelo VARCHAR(50) NOT NULL,
     ano INTEGER,
-    km_atual INTEGER
+    km_atual INTEGER,
+    cor VARCHAR(40)
 );
 
 -- 3. Tabela de Mecânicos 
