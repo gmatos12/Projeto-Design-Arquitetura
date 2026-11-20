@@ -37,26 +37,7 @@ CREATE TABLE pecas (
     preco NUMERIC(10, 2) NOT NULL
 );
 
--- 5. Tabela Principal de Agendamentos (Ordem de Serviço)
-CREATE TABLE agendamentos (
-    id SERIAL PRIMARY KEY,
-    cliente_id INTEGER REFERENCES clientes(id),
-    veiculo_id INTEGER REFERENCES veiculos(id),
-    mecanico_id INTEGER REFERENCES mecanicos(id),
-    detalhes_tecnicos TEXT,
-    data_hora TIMESTAMP NOT NULL,
-    status VARCHAR(20) DEFAULT 'AGENDADO'
-);
-
--- 6. Tabela auxiliar para peças de cada agendamento
-CREATE TABLE agendamento_pecas (
-    agendamento_id INTEGER REFERENCES agendamentos(id) ON DELETE CASCADE,
-    peca_id INTEGER REFERENCES pecas(id),
-    quantidade INTEGER NOT NULL DEFAULT 1,
-    PRIMARY KEY (agendamento_id, peca_id)
-);
-
--- 7. Catálogo de serviços oferecidos pela oficina
+-- 5. Catálogo de serviços oferecidos pela oficina
 CREATE TABLE servicos_catalogo (
     id SERIAL PRIMARY KEY,
     nome VARCHAR(120) NOT NULL UNIQUE,
@@ -65,4 +46,36 @@ CREATE TABLE servicos_catalogo (
     preco NUMERIC(10, 2) NOT NULL CHECK (preco >= 0),
     duracao_horas NUMERIC(5, 2) NOT NULL CHECK (duracao_horas > 0),
     ativo BOOLEAN NOT NULL DEFAULT TRUE
+);
+
+-- 6. Tabela Principal de Agendamentos (Ordem de Serviço)
+CREATE TABLE agendamentos (
+    id SERIAL PRIMARY KEY,
+    cliente_id INTEGER REFERENCES clientes(id),
+    veiculo_id INTEGER REFERENCES veiculos(id),
+    mecanico_id INTEGER REFERENCES mecanicos(id),
+    servico_catalogo_id INTEGER REFERENCES servicos_catalogo(id),
+    detalhes_tecnicos TEXT,
+    mao_de_obra NUMERIC(10, 2) CHECK (mao_de_obra >= 0),
+    data_hora TIMESTAMP NOT NULL,
+    status VARCHAR(20) DEFAULT 'AGENDADO'
+);
+
+-- 7. Tabela auxiliar para peças de cada agendamento
+CREATE TABLE agendamento_pecas (
+    agendamento_id INTEGER REFERENCES agendamentos(id) ON DELETE CASCADE,
+    peca_id INTEGER REFERENCES pecas(id),
+    quantidade INTEGER NOT NULL DEFAULT 1,
+    PRIMARY KEY (agendamento_id, peca_id)
+);
+
+-- Itens informados durante o atendimento, preservando nome e preço praticado
+CREATE TABLE atendimento_pecas (
+    id SERIAL PRIMARY KEY,
+    agendamento_id INTEGER NOT NULL REFERENCES agendamentos(id) ON DELETE CASCADE,
+    nome VARCHAR(120) NOT NULL,
+    quantidade INTEGER NOT NULL CHECK (quantidade > 0),
+    preco_unitario NUMERIC(10, 2) NOT NULL CHECK (preco_unitario >= 0),
+    status VARCHAR(20) NOT NULL DEFAULT 'ENCOMENDAR'
+        CHECK (status IN ('ENCOMENDAR', 'DISPONIVEL', 'INSTALADA'))
 );

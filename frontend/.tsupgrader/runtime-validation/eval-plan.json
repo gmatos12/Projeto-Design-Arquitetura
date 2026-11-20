@@ -1,0 +1,69 @@
+{
+  "projectType": "webapp",
+  "setup": [],
+  "assertions": [
+    {
+      "name": "frontend-build",
+      "kind": "process",
+      "command": "docker",
+      "args": ["compose", "exec", "-T", "frontend", "npm", "run", "build"],
+      "cwd": "C:\\Users\\gabri\\OneDrive\\Documentos\\Projeto-Design-Arquitetura",
+      "verificationMethod": "exit-code",
+      "expected": "0",
+      "timeoutSeconds": 180
+    },
+    {
+      "name": "frontend-lint",
+      "kind": "process",
+      "command": "docker",
+      "args": ["compose", "exec", "-T", "frontend", "npm", "run", "lint"],
+      "cwd": "C:\\Users\\gabri\\OneDrive\\Documentos\\Projeto-Design-Arquitetura",
+      "verificationMethod": "exit-code",
+      "expected": "0",
+      "timeoutSeconds": 120
+    },
+    {
+      "name": "tests-pass",
+      "kind": "process",
+      "command": "docker",
+      "args": ["compose", "exec", "-T", "frontend", "npm", "test"],
+      "cwd": "C:\\Users\\gabri\\OneDrive\\Documentos\\Projeto-Design-Arquitetura",
+      "verificationMethod": "test-results",
+      "expected": "0",
+      "timeoutSeconds": 120
+    },
+    {
+      "name": "frontend-home-http",
+      "kind": "http-probe",
+      "startCommand": "docker",
+      "startArgs": ["compose", "logs", "--follow", "--tail=0", "frontend"],
+      "cwd": "C:\\Users\\gabri\\OneDrive\\Documentos\\Projeto-Design-Arquitetura",
+      "url": "http://localhost:5173/",
+      "verificationMethod": "http-status",
+      "expected": "200",
+      "timeoutSeconds": 60
+    },
+    {
+      "name": "appointments-api-http",
+      "kind": "http-probe",
+      "startCommand": "docker",
+      "startArgs": ["compose", "logs", "--follow", "--tail=0", "backend"],
+      "cwd": "C:\\Users\\gabri\\OneDrive\\Documentos\\Projeto-Design-Arquitetura",
+      "url": "http://localhost:3000/api/agendamentos",
+      "verificationMethod": "http-status",
+      "expected": "200",
+      "timeoutSeconds": 60
+    },
+    {
+      "name": "catalog-api-http",
+      "kind": "http-probe",
+      "startCommand": "docker",
+      "startArgs": ["compose", "logs", "--follow", "--tail=0", "backend"],
+      "cwd": "C:\\Users\\gabri\\OneDrive\\Documentos\\Projeto-Design-Arquitetura",
+      "url": "http://localhost:3000/api/catalogo-servicos",
+      "verificationMethod": "http-status",
+      "expected": "200",
+      "timeoutSeconds": 60
+    }
+  ]
+}

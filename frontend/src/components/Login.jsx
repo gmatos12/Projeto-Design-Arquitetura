@@ -20,7 +20,7 @@ function Login({ aoLogar }) {
     <div className="login-container">
       {/* autoComplete="off" no formulário */}
       <form className="login-form" onSubmit={handleLogin} autoComplete="off">
-        <div className="login-logo"> Mecânica dos Patetas</div>
+        <div className="login-logo"> AutoTech Garage</div>
         <p className="login-subtitle">Acesso restrito para funcionários</p>
         
         <div className="login-input-group">

@@ -53,6 +53,34 @@ const iniciarServidor = async () => {
       )
     `);
     await catalogoServicoModel.seedServicosPadrao();
+    await pool.query(`
+      ALTER TABLE agendamentos
+      ADD COLUMN IF NOT EXISTS servico_catalogo_id INTEGER
+      REFERENCES servicos_catalogo(id)
+    `);
+    await pool.query(`
+      ALTER TABLE agendamentos
+      ADD COLUMN IF NOT EXISTS mao_de_obra NUMERIC(10, 2)
+      CHECK (mao_de_obra >= 0)
+    `);
+    await pool.query(`
+      UPDATE agendamentos a
+      SET mao_de_obra = s.preco
+      FROM servicos_catalogo s
+      WHERE a.servico_catalogo_id = s.id
+        AND a.mao_de_obra IS NULL
+    `);
+    await pool.query(`
+      CREATE TABLE IF NOT EXISTS atendimento_pecas (
+        id SERIAL PRIMARY KEY,
+        agendamento_id INTEGER NOT NULL REFERENCES agendamentos(id) ON DELETE CASCADE,
+        nome VARCHAR(120) NOT NULL,
+        quantidade INTEGER NOT NULL CHECK (quantidade > 0),
+        preco_unitario NUMERIC(10, 2) NOT NULL CHECK (preco_unitario >= 0),
+        status VARCHAR(20) NOT NULL DEFAULT 'ENCOMENDAR'
+          CHECK (status IN ('ENCOMENDAR', 'DISPONIVEL', 'INSTALADA'))
+      )
+    `);
 
     app.listen(PORT, () => {
       console.log(`Servidor rodando na porta ${PORT}`);

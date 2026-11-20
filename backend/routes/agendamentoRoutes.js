@@ -6,6 +6,7 @@ router.get('/', agendamentoController.listarAgendamentos);
 router.get('/finalizados', agendamentoController.listarAgendamentosFinalizados);
 router.post('/', agendamentoController.adicionarAgendamento);
 router.put('/:id', agendamentoController.editarAgendamento);
+router.patch('/:id/atendimento', agendamentoController.salvarAtendimento);
 router.patch('/:id/status', agendamentoController.atualizarStatusAgendamento);
 router.delete('/:id', agendamentoController.excluirAgendamento);
 
