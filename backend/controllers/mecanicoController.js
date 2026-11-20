@@ -1,7 +1,28 @@
 const mecanicoModel = require('../models/mecanicoModel');
 
-const validarNome = (nome) =>
-  typeof nome === 'string' && nome.trim().length > 0;
+const prepararMecanico = ({ nome, especialidade, telefone, ativo }) => {
+  if (
+    typeof nome !== 'string' || !nome.trim() || nome.trim().length > 100 ||
+    typeof especialidade !== 'string' || !especialidade.trim() || especialidade.trim().length > 100 ||
+    (telefone != null && (typeof telefone !== 'string' || telefone.length > 20)) ||
+    typeof ativo !== 'boolean'
+  ) {
+    return null;
+  }
+
+  const telefoneNormalizado = telefone?.trim() || null;
+  if (telefoneNormalizado) {
+    const quantidadeDigitos = telefoneNormalizado.replace(/\D/g, '').length;
+    if (quantidadeDigitos < 10 || quantidadeDigitos > 11) return null;
+  }
+
+  return {
+    nome: nome.trim(),
+    especialidade: especialidade.trim(),
+    telefone: telefoneNormalizado,
+    ativo
+  };
+};
 
 const validarId = (id) =>
   /^\d+$/.test(String(id)) && Number(id) > 0;
@@ -38,14 +59,14 @@ const buscarMecanico = async (req, res) => {
 };
 
 const adicionarMecanico = async (req, res) => {
-  const { nome } = req.body || {};
+  const mecanico = prepararMecanico(req.body || {});
 
-  if (!validarNome(nome)) {
-    return res.status(400).json({ error: 'Nome é obrigatório' });
+  if (!mecanico) {
+    return res.status(400).json({ error: 'Informe nome, especialidade, telefone e status válidos.' });
   }
 
   try {
-    const novoMecanico = await mecanicoModel.createMecanico(nome.trim());
+    const novoMecanico = await mecanicoModel.createMecanico(mecanico);
     res.status(201).json(novoMecanico);
   } catch (error) {
     console.error('Erro ao cadastrar mecânico:', error);
@@ -55,24 +76,24 @@ const adicionarMecanico = async (req, res) => {
 
 const editarMecanico = async (req, res) => {
   const { id } = req.params;
-  const { nome } = req.body || {};
+  const mecanico = prepararMecanico(req.body || {});
 
   if (!validarId(id)) {
     return res.status(400).json({ error: 'ID inválido' });
   }
 
-  if (!validarNome(nome)) {
-    return res.status(400).json({ error: 'Nome é obrigatório' });
+  if (!mecanico) {
+    return res.status(400).json({ error: 'Informe nome, especialidade, telefone e status válidos.' });
   }
 
   try {
-    const mecanico = await mecanicoModel.updateMecanico(id, nome.trim());
+    const mecanicoAtualizado = await mecanicoModel.updateMecanico(id, mecanico);
 
-    if (!mecanico) {
+    if (!mecanicoAtualizado) {
       return res.status(404).json({ error: 'Mecânico não encontrado' });
     }
 
-    res.status(200).json(mecanico);
+    res.status(200).json(mecanicoAtualizado);
   } catch (error) {
     console.error('Erro ao editar mecânico:', error);
     res.status(500).json({ error: 'Erro interno ao editar mecânico' });

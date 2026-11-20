@@ -248,9 +248,11 @@ function Servicos() {
             required
           >
             <option value="" disabled>Selecione um Mecânico</option>
-            {mecanicos.map(mecanico => (
+            {mecanicos
+              .filter(mecanico => mecanico.ativo !== false || String(mecanico.id) === String(mecanicoId))
+              .map(mecanico => (
               <option key={mecanico.id} value={mecanico.id}>{mecanico.nome}</option>
-            ))}
+              ))}
           </select>
 
           <textarea 

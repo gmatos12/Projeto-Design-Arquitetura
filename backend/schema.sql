@@ -24,7 +24,10 @@ CREATE TABLE veiculos (
 -- 3. Tabela de Mecânicos 
 CREATE TABLE mecanicos (
     id SERIAL PRIMARY KEY,
-    nome VARCHAR(100) NOT NULL
+    nome VARCHAR(100) NOT NULL,
+    especialidade VARCHAR(100) NOT NULL DEFAULT 'Geral',
+    telefone VARCHAR(20),
+    ativo BOOLEAN NOT NULL DEFAULT TRUE
 );
 
 -- 4. Tabela de Peças

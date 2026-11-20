@@ -32,6 +32,12 @@ const iniciarServidor = async () => {
       ALTER TABLE veiculos
       ADD COLUMN IF NOT EXISTS cor VARCHAR(40)
     `);
+    await pool.query(`
+      ALTER TABLE mecanicos
+      ADD COLUMN IF NOT EXISTS especialidade VARCHAR(100) NOT NULL DEFAULT 'Geral',
+      ADD COLUMN IF NOT EXISTS telefone VARCHAR(20),
+      ADD COLUMN IF NOT EXISTS ativo BOOLEAN NOT NULL DEFAULT TRUE
+    `);
 
     app.listen(PORT, () => {
       console.log(`Servidor rodando na porta ${PORT}`);
