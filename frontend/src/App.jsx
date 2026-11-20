@@ -7,6 +7,7 @@ import Login from './components/Login';
 import Veiculos from './components/Veiculos';
 import Mecanicos from './components/Mecanicos';
 import ServicosFinalizados from './components/ServicosFinalizados';
+import CatalogoServicos from './components/CatalogoServicos';
 
 function App() {
   const [abaAtiva, setAbaAtiva] = useState('inicio');
@@ -19,13 +20,14 @@ function App() {
   return (
     <div className="dashboard-container">
       <aside className="sidebar">
-        <div className="sidebar-logo">MECÂNICA DOS PATETAS</div>
+        <div className="sidebar-logo">AutoTech Garage</div>
         <ul className="sidebar-menu">
           <li className={abaAtiva === 'inicio' ? 'sidebar-item ativo' : 'sidebar-item'} onClick={() => setAbaAtiva('inicio')}> Início</li>
           <li className={abaAtiva === 'clientes' ? 'sidebar-item ativo' : 'sidebar-item'} onClick={() => setAbaAtiva('clientes')}> Clientes</li>
           <li className={abaAtiva === 'servicos' ? 'sidebar-item ativo' : 'sidebar-item'} onClick={() => setAbaAtiva('servicos')}> Agendar Serviços</li>
           <li className={abaAtiva === 'veiculos' ? 'sidebar-item ativo' : 'sidebar-item'} onClick={() => setAbaAtiva('veiculos')}> Veículos</li>
           <li className={abaAtiva === 'mecanicos' ? 'sidebar-item ativo' : 'sidebar-item'} onClick={() => setAbaAtiva('mecanicos')}>Mecânicos</li>
+          <li className={abaAtiva === 'catalogo' ? 'sidebar-item ativo' : 'sidebar-item'} onClick={() => setAbaAtiva('catalogo')}>Catálogo de Serviços</li>
           <li className={abaAtiva === 'finalizados' ? 'sidebar-item ativo' : 'sidebar-item'} onClick={() => setAbaAtiva('finalizados')}>Serviços Finalizados</li>
         </ul>
       </aside>
@@ -48,6 +50,7 @@ function App() {
           {abaAtiva === 'servicos' && <Servicos />}
           {abaAtiva === 'veiculos' && <Veiculos />}
           {abaAtiva === 'mecanicos' && <Mecanicos />}
+          {abaAtiva === 'catalogo' && <CatalogoServicos />}
           {abaAtiva === 'finalizados' && <ServicosFinalizados />}
         </div>
       </main>

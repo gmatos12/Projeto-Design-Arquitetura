@@ -7,6 +7,8 @@ const clienteRoutes = require('./routes/clienteRoutes');
 const agendamentoRoutes = require('./routes/agendamentoRoutes'); // LINHA NOVA
 const veiculoRoutes = require('./routes/veiculoRoutes');
 const mecanicoRoutes = require('./routes/mecanicoRoutes');
+const catalogoServicoRoutes = require('./routes/catalogoServicoRoutes');
+const catalogoServicoModel = require('./models/catalogoServicoModel');
 
 const app = express();
 
@@ -18,6 +20,7 @@ app.use('/api/clientes', clienteRoutes);
 app.use('/api/agendamentos', agendamentoRoutes); // LINHA NOVA
 app.use('/api/veiculos', veiculoRoutes);
 app.use('/api/mecanicos', mecanicoRoutes);
+app.use('/api/catalogo-servicos', catalogoServicoRoutes);
 
 const PORT = process.env.PORT || 3000;
 
@@ -38,6 +41,18 @@ const iniciarServidor = async () => {
       ADD COLUMN IF NOT EXISTS telefone VARCHAR(20),
       ADD COLUMN IF NOT EXISTS ativo BOOLEAN NOT NULL DEFAULT TRUE
     `);
+    await pool.query(`
+      CREATE TABLE IF NOT EXISTS servicos_catalogo (
+        id SERIAL PRIMARY KEY,
+        nome VARCHAR(120) NOT NULL UNIQUE,
+        categoria VARCHAR(80),
+        descricao TEXT,
+        preco NUMERIC(10, 2) NOT NULL CHECK (preco >= 0),
+        duracao_horas NUMERIC(5, 2) NOT NULL CHECK (duracao_horas > 0),
+        ativo BOOLEAN NOT NULL DEFAULT TRUE
+      )
+    `);
+    await catalogoServicoModel.seedServicosPadrao();
 
     app.listen(PORT, () => {
       console.log(`Servidor rodando na porta ${PORT}`);

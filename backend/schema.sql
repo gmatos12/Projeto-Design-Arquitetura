@@ -55,3 +55,14 @@ CREATE TABLE agendamento_pecas (
     quantidade INTEGER NOT NULL DEFAULT 1,
     PRIMARY KEY (agendamento_id, peca_id)
 );
+
+-- 7. Catálogo de serviços oferecidos pela oficina
+CREATE TABLE servicos_catalogo (
+    id SERIAL PRIMARY KEY,
+    nome VARCHAR(120) NOT NULL UNIQUE,
+    categoria VARCHAR(80),
+    descricao TEXT,
+    preco NUMERIC(10, 2) NOT NULL CHECK (preco >= 0),
+    duracao_horas NUMERIC(5, 2) NOT NULL CHECK (duracao_horas > 0),
+    ativo BOOLEAN NOT NULL DEFAULT TRUE
+);
