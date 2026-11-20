@@ -7,18 +7,23 @@ const getAllClientes = async () => {
 };
 
 // Cadastra um novo cliente
-const createCliente = async (nome, cpf, email, telefone) => {
+const createCliente = async (nome, cpf, email, telefone, endereco, observacoes) => {
   const result = await pool.query(
-    'INSERT INTO clientes (nome, cpf, email, telefone) VALUES ($1, $2, $3, $4) RETURNING *',
-    [nome, cpf, email, telefone]
+    `INSERT INTO clientes (nome, cpf, email, telefone, endereco, observacoes)
+     VALUES ($1, $2, $3, $4, $5, $6)
+     RETURNING *`,
+    [nome, cpf, email, telefone, endereco, observacoes]
   );
   return result.rows[0];
 };
 
-const updateCliente = async (id, nome, cpf, email, telefone) => {
+const updateCliente = async (id, nome, cpf, email, telefone, endereco, observacoes) => {
   const result = await pool.query(
-    'UPDATE clientes SET nome = $1, cpf = $2, email = $3, telefone = $4 WHERE id = $5 RETURNING *',
-    [nome, cpf, email, telefone, id]
+    `UPDATE clientes
+     SET nome = $1, cpf = $2, email = $3, telefone = $4, endereco = $5, observacoes = $6
+     WHERE id = $7
+     RETURNING *`,
+    [nome, cpf, email, telefone, endereco, observacoes, id]
   );
   return result.rows[0];
 };

@@ -4,7 +4,9 @@ CREATE TABLE clientes (
     nome VARCHAR(100) NOT NULL,
     telefone VARCHAR(20) NOT NULL,
     email VARCHAR(100) UNIQUE,
-    cpf VARCHAR(14) UNIQUE NOT NULL
+    cpf VARCHAR(14) UNIQUE NOT NULL,
+    endereco VARCHAR(250),
+    observacoes TEXT
 );
 
 -- 2. Tabela de Veículos

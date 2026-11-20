@@ -1,5 +1,6 @@
 const express = require('express');
 const cors = require('cors');
+const pool = require('./db');
 
 // Importação das Rotas
 const clienteRoutes = require('./routes/clienteRoutes');
@@ -19,6 +20,22 @@ app.use('/api/veiculos', veiculoRoutes);
 app.use('/api/mecanicos', mecanicoRoutes);
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`Servidor rodando na porta ${PORT}`);
-});
+
+const iniciarServidor = async () => {
+  try {
+    await pool.query(`
+      ALTER TABLE clientes
+      ADD COLUMN IF NOT EXISTS endereco VARCHAR(250),
+      ADD COLUMN IF NOT EXISTS observacoes TEXT
+    `);
+
+    app.listen(PORT, () => {
+      console.log(`Servidor rodando na porta ${PORT}`);
+    });
+  } catch (error) {
+    console.error('Erro ao preparar o esquema do banco de dados:', error);
+    process.exit(1);
+  }
+};
+
+iniciarServidor();

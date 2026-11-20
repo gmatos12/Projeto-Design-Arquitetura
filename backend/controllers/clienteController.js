@@ -15,9 +15,24 @@ const listarClientes = async (req, res) => {
 
 // Controlador para criar cliente
 const adicionarCliente = async (req, res) => {
-  const { nome, cpf, email, telefone } = req.body;
+  const { nome, cpf, email, telefone, endereco, observacoes } = req.body || {};
+
+  if (![nome, cpf, telefone].every(value => typeof value === 'string' && value.trim()) ||
+      (email != null && typeof email !== 'string') ||
+      (endereco != null && typeof endereco !== 'string') ||
+      (observacoes != null && typeof observacoes !== 'string')) {
+    return res.status(400).json({ error: 'Informe nome, CPF e telefone válidos.' });
+  }
+
   try {
-    const novoCliente = await clienteModel.createCliente(nome, cpf, email, telefone);
+    const novoCliente = await clienteModel.createCliente(
+      nome.trim(),
+      cpf.trim(),
+      email?.trim() || null,
+      telefone.trim(),
+      endereco?.trim() || null,
+      observacoes?.trim() || null
+    );
     res.status(201).json(novoCliente);
   } catch (error) {
     console.error("Erro ao cadastrar cliente:", error);
@@ -27,20 +42,28 @@ const adicionarCliente = async (req, res) => {
 
 const editarCliente = async (req, res) => {
   const { id } = req.params;
-  const { nome, cpf, email, telefone } = req.body || {};
+  const { nome, cpf, email, telefone, endereco, observacoes } = req.body || {};
 
   if (!validarId(id)) {
     return res.status(400).json({ error: 'ID de cliente inválido.' });
   }
 
   if (![nome, cpf, telefone].every(value => typeof value === 'string' && value.trim()) ||
-      (email != null && typeof email !== 'string')) {
+      (email != null && typeof email !== 'string') ||
+      (endereco != null && typeof endereco !== 'string') ||
+      (observacoes != null && typeof observacoes !== 'string')) {
     return res.status(400).json({ error: 'Informe nome, CPF e telefone válidos.' });
   }
 
   try {
     const cliente = await clienteModel.updateCliente(
-      id, nome.trim(), cpf.trim(), email?.trim() || null, telefone.trim()
+      id,
+      nome.trim(),
+      cpf.trim(),
+      email?.trim() || null,
+      telefone.trim(),
+      endereco?.trim() || null,
+      observacoes?.trim() || null
     );
 
     if (!cliente) {
