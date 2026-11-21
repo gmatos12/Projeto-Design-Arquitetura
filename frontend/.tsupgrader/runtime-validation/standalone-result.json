@@ -1,8 +1,8 @@
 {
-  "planHash": "5855d2b718e667c56321f61106b658464e50c49df1243754570cd6b1c5b08465",
+  "planHash": "82558536116da0ede378dd1a4ea35642d5c076db8f85f154194f6c7271d3cd11",
   "phase": "standalone",
-  "recordedAtUtc": "2026-11-20T23:34:49.4742965Z",
-  "retryCount": 2,
+  "recordedAtUtc": "2026-11-21T00:18:40.8891790Z",
+  "retryCount": 0,
   "resetBaseline": false,
   "complete": true,
   "result": {
@@ -19,8 +19,8 @@
         "skipped": false,
         "skippedReason": null,
         "exitCode": 0,
-        "outputSample": "\r\n\u003E frontend@0.0.0 build\r\n\u003E vite build\r\n\r\nvite v8.3.0 building client environment for production...\r\ntransforming...\r\n\u2713 34 modules transformed.\r\nrendering chunks...\r\ncomputing gzip size...\r\ndist/index.html                   0.45 kB \u2502 gzip:  0.29 kB\r\ndist/assets/index-Dq0Ce3GS.css   53.80 kB \u2502 gzip:  8.27 kB\r\ndist/assets/index-CpDMky5I.js   283.10 kB \u2502 gzip: 81.48 kB\r\n\r\n\u2713 built in 1.50s\r\n",
-        "durationMs": 5218
+        "outputSample": "\r\n\u003E frontend@0.0.0 build\r\n\u003E vite build\r\n\r\nvite v8.3.0 building client environment for production...\r\ntransforming...\r\n\u2713 37 modules transformed.\r\nrendering chunks...\r\ncomputing gzip size...\r\ndist/index.html                   0.45 kB \u2502 gzip:  0.29 kB\r\ndist/assets/index-CDnCaXMr.css   57.23 kB \u2502 gzip:  8.80 kB\r\ndist/assets/index-D84oIL1G.js   287.42 kB \u2502 gzip: 82.27 kB\r\n\r\n\u2713 built in 1.57s\r\n",
+        "durationMs": 5732
       },
       {
         "name": "frontend-lint",
@@ -31,8 +31,8 @@
         "skipped": false,
         "skippedReason": null,
         "exitCode": 0,
-        "outputSample": "\r\n\u003E frontend@0.0.0 lint\r\n\u003E oxlint\r\n\r\n\r\n  ! react(set-state-in-effect): Calling setState synchronously within an effect can trigger cascading renders\r\n    ,-[src/components/Mecanicos.jsx:41:5]\r\n 39 | \r\n 40 |   useEffect(() =\u003E {\r\n    :   ^^^^|^^^^\r\n    :       \u0060-- This is the containing effect\r\n 41 |     carregarMecanicos();\r\n    :     ^^^^^^^^|^^^^^^^^\r\n    :             \u0060-- Avoid calling setState() directly within an effect\r\n 42 |   }, []);\r\n    \u0060----\r\n  help: Effects should synchronize React with external systems. Calling setState synchronously inside an effect starts another render and is usually unnecessary. Derive the value during render, initialize state directly, or update it from the event that caused the change. Use an effect only when synchronizing with an external system.\r\n  note: React Compiler skipped optimizing this component or hook. Additional guidance: https://react.dev/reference/eslint-plugin-react-hooks/lints/set-state-in-effect\r\n\r\n  ! react(set-state-in-effect): Calling setState synchronously within an effect can trigger cascading renders\r\n    ,-[src/components/Veiculos.jsx:61:5]\r\n 59 | \r\n 60 |   useEffect(() =\u003E {\r\n    :   ^^^^|^^^^\r\n    :       \u0060-- This is the containing effect\r\n 61 |     carregarDados();\r\n    :     ^^^^^^|^^^^^^\r\n    :           \u0060-- Avoid calling setState() directly within an effect\r\n 62 |   }, []);\r\n    \u0060----\r\n  help: Effects should synchronize React with external systems. Calling setState synchronously inside an effect starts another render and is usually unnecessary. Derive the value during render, initialize state directly, or update it from the event that caused the change. Use an effect only when synchronizing with an external system.\r\n  note: React Compiler skipped optimizing this component or hook. Additional guidance: https://react.dev/reference/eslint-plugin-react-hooks/lints/set-state-in-effect\r\n\r\n  ! react(set-state-in-effect): Calling setState synchronously within an effect can trigger cascading renders\r\n     ,-[src/components/Clientes.jsx:106:5]\r\n 104 | \r\n 105 |   useEffect(() =\u003E {\r\n     :   ^^^^|^^^^\r\n     :       \u0060-- This is the containing effect\r\n 106 |     carregarDados();\r\n     :     ^^^^^^|^^^^^^\r\n     :           \u0060-- Avoid calling setState() directly within an effect\r\n 107 |   }, []);\r\n     \u0060----\r\n  help: Effects should synchronize React with external systems. Calling setState synchronously inside an effect starts another render and is usually unnecessary. Derive the value during render, initialize state directly, or update it from the event that caused the change. Use an effect only when synchronizing with an external system.\r\n  note: React Compiler skipped optimizing this component or hook. Additional guidance: https://react.dev/reference/eslint-plugin-react-hooks/lints/set-state-in-effect\r\n\r\n  ! react(set-state-in-effect): Calling setState synchronously within an effect can trigger cascading renders\r\n     ,-[src/components/Servicos.jsx:101:5]\r\n  99 | \r\n 100 |   useEffect(() =\u003E {\r\n     :   ^^^^|^^^^\r\n     :       \u0060-- This is the containing effect\r\n 101 |     carregarDados();\r\n     :     ^^^^^^|^^^^^^\r\n     :           \u0060-- Avoid calling setState() directly within an effect\r\n 102 |   }, []);\r\n     \u0060----\r\n  help: Effects should synchronize React with external systems. Calling setState synchronously inside an effect starts another render and is usually unnecessary. Derive the value during render, initialize state directly, or update it from the event that caused the change. Use an effect only when synchronizing with an external system.\r\n  note: React Compiler skipped optimizing this component or hook. Additional guidance: https://react.dev/reference/eslint-plugin-react-hooks/lints/set-state-in-effect\r\n\r\nFound 4 warnings and 0 errors.\r\nFinished in 302ms on 13 files with 104 rules using 16 threads.\r\n",
-        "durationMs": 1868
+        "outputSample": "\r\n\u003E frontend@0.0.0 lint\r\n\u003E oxlint\r\n\r\n\r\n  ! react(set-state-in-effect): Calling setState synchronously within an effect can trigger cascading renders\r\n    ,-[src/components/OrdensServico.jsx:57:5]\r\n 55 | \r\n 56 |   useEffect(() =\u003E {\r\n    :   ^^^^|^^^^\r\n    :       \u0060-- This is the containing effect\r\n 57 |     carregarOrdens();\r\n    :     ^^^^^^^|^^^^^^\r\n    :            \u0060-- Avoid calling setState() directly within an effect\r\n 58 |   }, [carregarOrdens]);\r\n    \u0060----\r\n  help: Effects should synchronize React with external systems. Calling setState synchronously inside an effect starts another render and is usually unnecessary. Derive the value during render, initialize state directly, or update it from the event that caused the change. Use an effect only when synchronizing with an external system.\r\n  note: React Compiler skipped optimizing this component or hook. Additional guidance: https://react.dev/reference/eslint-plugin-react-hooks/lints/set-state-in-effect\r\n\r\n  ! react(set-state-in-effect): Calling setState synchronously within an effect can trigger cascading renders\r\n    ,-[src/components/Mecanicos.jsx:41:5]\r\n 39 | \r\n 40 |   useEffect(() =\u003E {\r\n    :   ^^^^|^^^^\r\n    :       \u0060-- This is the containing effect\r\n 41 |     carregarMecanicos();\r\n    :     ^^^^^^^^|^^^^^^^^\r\n    :             \u0060-- Avoid calling setState() directly within an effect\r\n 42 |   }, []);\r\n    \u0060----\r\n  help: Effects should synchronize React with external systems. Calling setState synchronously inside an effect starts another render and is usually unnecessary. Derive the value during render, initialize state directly, or update it from the event that caused the change. Use an effect only when synchronizing with an external system.\r\n  note: React Compiler skipped optimizing this component or hook. Additional guidance: https://react.dev/reference/eslint-plugin-react-hooks/lints/set-state-in-effect\r\n\r\n  ! react(set-state-in-effect): Calling setState synchronously within an effect can trigger cascading renders\r\n     ,-[src/components/Clientes.jsx:106:5]\r\n 104 | \r\n 105 |   useEffect(() =\u003E {\r\n     :   ^^^^|^^^^\r\n     :       \u0060-- This is the containing effect\r\n 106 |     carregarDados();\r\n     :     ^^^^^^|^^^^^^\r\n     :           \u0060-- Avoid calling setState() directly within an effect\r\n 107 |   }, []);\r\n     \u0060----\r\n  help: Effects should synchronize React with external systems. Calling setState synchronously inside an effect starts another render and is usually unnecessary. Derive the value during render, initialize state directly, or update it from the event that caused the change. Use an effect only when synchronizing with an external system.\r\n  note: React Compiler skipped optimizing this component or hook. Additional guidance: https://react.dev/reference/eslint-plugin-react-hooks/lints/set-state-in-effect\r\n\r\n  ! react(set-state-in-effect): Calling setState synchronously within an effect can trigger cascading renders\r\n    ,-[src/components/Veiculos.jsx:61:5]\r\n 59 | \r\n 60 |   useEffect(() =\u003E {\r\n    :   ^^^^|^^^^\r\n    :       \u0060-- This is the containing effect\r\n 61 |     carregarDados();\r\n    :     ^^^^^^|^^^^^^\r\n    :           \u0060-- Avoid calling setState() directly within an effect\r\n 62 |   }, []);\r\n    \u0060----\r\n  help: Effects should synchronize React with external systems. Calling setState synchronously inside an effect starts another render and is usually unnecessary. Derive the value during render, initialize state directly, or update it from the event that caused the change. Use an effect only when synchronizing with an external system.\r\n  note: React Compiler skipped optimizing this component or hook. Additional guidance: https://react.dev/reference/eslint-plugin-react-hooks/lints/set-state-in-effect\r\n\r\n  ! react(set-state-in-effect): Calling setState synchronously within an effect can trigger cascading renders\r\n     ,-[src/components/Servicos.jsx:100:5]\r\n  98 | \r\n  99 |   useEffect(() =\u003E {\r\n     :   ^^^^|^^^^\r\n     :       \u0060-- This is the containing effect\r\n 100 |     carregarDados();\r\n     :     ^^^^^^|^^^^^^\r\n     :           \u0060-- Avoid calling setStat\n\u2026[truncated]",
+        "durationMs": 1881
       },
       {
         "name": "tests-pass",
@@ -43,13 +43,13 @@
         "skipped": false,
         "skippedReason": null,
         "exitCode": 0,
-        "outputSample": "\r\n\u003E frontend@0.0.0 test\r\n\u003E vitest run\r\n\r\n\r\n RUN  v3.2.7 /app\r\n\r\n \u2713 src/components/servicosAgenda.test.js (4 tests) 21ms\r\n\r\n Test Files  1 passed (1)\r\n      Tests  4 passed (4)\r\n   Start at  23:34:41\r\n   Duration  5.77s (transform 295ms, setup 0ms, collect 544ms, tests 21ms, environment 1ms, prepare 3.29s)\r\n\r\n",
-        "durationMs": 17510,
+        "outputSample": "\r\n\u003E frontend@0.0.0 test\r\n\u003E vitest run\r\n\r\n\r\n RUN  v3.2.7 /app\r\n\r\n \u2713 src/components/servicosAgenda.test.js (6 tests) 25ms\r\n\r\n Test Files  1 passed (1)\r\n      Tests  6 passed (6)\r\n   Start at  00:18:33\r\n   Duration  5.62s (transform 258ms, setup 0ms, collect 528ms, tests 25ms, environment 1ms, prepare 3.21s)\r\n\r\n",
+        "durationMs": 18111,
         "testResults": {
           "testFramework": "vitest",
           "runnerDetectedFrom": "output_banner",
-          "testsTotal": 4,
-          "testsPassed": 4,
+          "testsTotal": 6,
+          "testsPassed": 6,
           "testsFailed": 0,
           "testsSkipped": 0,
           "parseFailed": false
@@ -64,8 +64,8 @@
         "skipped": false,
         "skippedReason": null,
         "exitCode": null,
-        "outputSample": "HTTP 200\n\u003C!doctype html\u003E\n\u003Chtml lang=\u0022en\u0022\u003E\n  \u003Chead\u003E\n    \u003Cscript type=\u0022module\u0022\u003Eimport { injectIntoGlobalHook } from \u0022/@react-refresh\u0022;\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () =\u003E {};\nwindow.$RefreshSig$ = () =\u003E (type) =\u003E type;\u003C/script\u003E\n\n    \u003Cscript type=\u0022module\u0022 src=\u0022/@vite/client\u0022\u003E\u003C/script\u003E\n\n    \u003Cmeta charset=\u0022UTF-8\u0022 /\u003E\n    \u003Clink rel=\u0022icon\u0022 type=\u0022image/svg\u002Bxml\u0022 href=\u0022/favicon.svg\u0022 /\u003E\n    \u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1.0\u0022 /\u003E\n    \u003Ctitle\u003Efrontend\u003C/title\u003E\n  \u003C/head\u003E\n  \u003Cbody\u003E\n    \u003Cdiv id=\u0022root\u0022\u003E\u003C/div\u003E\n    \u003Cscript type=\u0022module\u0022 src=\u0022/src/main.jsx?t=1795217251007\u0022\u003E\u003C/script\u003E\n  \u003C/body\u003E\n\u003C/html\u003E\n",
-        "durationMs": 58
+        "outputSample": "HTTP 200\n\u003C!doctype html\u003E\n\u003Chtml lang=\u0022en\u0022\u003E\n  \u003Chead\u003E\n    \u003Cscript type=\u0022module\u0022\u003Eimport { injectIntoGlobalHook } from \u0022/@react-refresh\u0022;\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () =\u003E {};\nwindow.$RefreshSig$ = () =\u003E (type) =\u003E type;\u003C/script\u003E\n\n    \u003Cscript type=\u0022module\u0022 src=\u0022/@vite/client\u0022\u003E\u003C/script\u003E\n\n    \u003Cmeta charset=\u0022UTF-8\u0022 /\u003E\n    \u003Clink rel=\u0022icon\u0022 type=\u0022image/svg\u002Bxml\u0022 href=\u0022/favicon.svg\u0022 /\u003E\n    \u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1.0\u0022 /\u003E\n    \u003Ctitle\u003Efrontend\u003C/title\u003E\n  \u003C/head\u003E\n  \u003Cbody\u003E\n    \u003Cdiv id=\u0022root\u0022\u003E\u003C/div\u003E\n    \u003Cscript type=\u0022module\u0022 src=\u0022/src/main.jsx?t=1795220186550\u0022\u003E\u003C/script\u003E\n  \u003C/body\u003E\n\u003C/html\u003E\n",
+        "durationMs": 75
       },
       {
         "name": "appointments-api-http",
@@ -76,8 +76,20 @@
         "skipped": false,
         "skippedReason": null,
         "exitCode": null,
-        "outputSample": "HTTP 200\n[{\u0022id\u0022:2,\u0022cliente_id\u0022:3,\u0022veiculo_id\u0022:null,\u0022mecanico_id\u0022:1,\u0022detalhes_tecnicos\u0022:\u0022Motor batendo\u0022,\u0022data_hora\u0022:\u00222026-11-21T14:00:00.000Z\u0022,\u0022status\u0022:\u0022AGENDADO\u0022,\u0022servico_catalogo_id\u0022:null,\u0022mao_de_obra\u0022:null,\u0022cliente_nome\u0022:\u0022Gustavo Matos\u0022,\u0022mecanico_nome\u0022:\u0022Cleiton\u0022,\u0022veiculo_nome\u0022:null,\u0022veiculo_placa\u0022:null,\u0022servico_nome\u0022:null,\u0022servico_duracao_horas\u0022:null,\u0022itens_atendimento\u0022:[]},{\u0022id\u0022:5,\u0022cliente_id\u0022:2,\u0022veiculo_id\u0022:1,\u0022mecanico_id\u0022:1,\u0022detalhes_tecnicos\u0022:\u0022swap de motor 2.5 \u0022,\u0022data_hora\u0022:\u00222026-11-20T17:10:00.000Z\u0022,\u0022status\u0022:\u0022AGENDADO\u0022,\u0022servico_catalogo_id\u0022:null,\u0022mao_de_obra\u0022:null,\u0022cliente_nome\u0022:\u0022Gabriel Pavelski\u0022,\u0022mecanico_nome\u0022:\u0022Cleiton\u0022,\u0022veiculo_nome\u0022:\u0022Volkswagen Gol G8\u0022,\u0022veiculo_placa\u0022:\u0022ABC1D23\u0022,\u0022servico_nome\u0022:null,\u0022servico_duracao_horas\u0022:null,\u0022itens_atendimento\u0022:[]},{\u0022id\u0022:3,\u0022cliente_id\u0022:1,\u0022veiculo_id\u0022:null,\u0022mecanico_id\u0022:1,\u0022detalhes_tecnicos\u0022:\u0022Suspens\u00E3o estourada \u0022,\u0022data_hora\u0022:\u00222026-10-22T08:00:00.000Z\u0022,\u0022status\u0022:\u0022AGENDADO\u0022,\u0022servico_catalogo_id\u0022:null,\u0022mao_de_obra\u0022:null,\u0022cliente_nome\u0022:\u0022Carlos Silva\u0022,\u0022mecanico_nome\u0022:\u0022Cleiton\u0022,\u0022veiculo_nome\u0022:null,\u0022veiculo_placa\u0022:null,\u0022servico_nome\u0022:null,\u0022servico_duracao_horas\u0022:null,\u0022itens_atendimento\u0022:[]},{\u0022id\u0022:1,\u0022cliente_id\u0022:2,\u0022veiculo_id\u0022:1,\u0022mecanico_id\u0022:1,\u0022detalhes_tecnicos\u0022:\u0022troca de oleo\u0022,\u0022data_hora\u0022:\u00222026-10-21T06:10:00.000Z\u0022,\u0022status\u0022:\u0022AGENDADO\u0022,\u0022servico_catalogo_id\u0022:null,\u0022mao_de_obra\u0022:null,\u0022cliente_nome\u0022:\u0022Gabriel Pavelski\u0022,\u0022mecanico_nome\u0022:\u0022Cleiton\u0022,\u0022veiculo_nome\u0022:\u0022Volkswagen Gol G8\u0022,\u0022veiculo_placa\u0022:\u0022ABC1D23\u0022,\u0022servico_nome\u0022:null,\u0022servico_duracao_horas\u0022:null,\u0022itens_atendimento\u0022:[]},{\u0022id\u0022:4,\u0022cliente_id\u0022:2,\u0022veiculo_id\u0022:1,\u0022mecanico_id\u0022:1,\u0022detalhes_tecnicos\u0022:\u0022Revis\u00E3o nos freios\u0022,\u0022data_hora\u0022:\u00222026-10-18T17:30:00.000Z\u0022,\u0022status\u0022:\u0022FINALIZADO\u0022,\u0022servico_catalogo_id\u0022:null,\u0022mao_de_obra\u0022:null,\u0022cliente_nome\u0022:\u0022Gabriel Pavelski\u0022,\u0022mecanico_nome\u0022:\u0022Cleiton\u0022,\u0022veiculo_nome\u0022:\u0022Volkswagen Gol G8\u0022,\u0022veiculo_placa\u0022:\u0022ABC1D23\u0022,\u0022servico_nome\u0022:null,\u0022servico_duracao_horas\u0022:null,\u0022itens_atendimento\u0022:[]}]",
-        "durationMs": 101
+        "outputSample": "HTTP 200\n[{\u0022id\u0022:5,\u0022cliente_id\u0022:2,\u0022veiculo_id\u0022:1,\u0022mecanico_id\u0022:1,\u0022detalhes_tecnicos\u0022:\u0022swap de motor 2.5\u0022,\u0022data_hora\u0022:\u00222026-11-20T17:10:00.000Z\u0022,\u0022status\u0022:\u0022AGENDADO\u0022,\u0022servico_catalogo_id\u0022:null,\u0022mao_de_obra\u0022:\u00226000.00\u0022,\u0022ordem_servico_criada\u0022:false,\u0022cliente_nome\u0022:\u0022Gabriel Pavelski\u0022,\u0022mecanico_nome\u0022:\u0022Cleiton\u0022,\u0022veiculo_nome\u0022:\u0022Volkswagen Gol G8\u0022,\u0022veiculo_placa\u0022:\u0022ABC1D23\u0022,\u0022servico_nome\u0022:null,\u0022servico_duracao_horas\u0022:null,\u0022servico_preco\u0022:null,\u0022itens_atendimento\u0022:[{\u0022id\u0022:2,\u0022nome\u0022:\u0022Motor 2.5\u0022,\u0022quantidade\u0022:1,\u0022preco_unitario\u0022:12000,\u0022status\u0022:\u0022ENCOMENDAR\u0022}]},{\u0022id\u0022:4,\u0022cliente_id\u0022:2,\u0022veiculo_id\u0022:1,\u0022mecanico_id\u0022:1,\u0022detalhes_tecnicos\u0022:\u0022Revis\u00E3o nos freios\u0022,\u0022data_hora\u0022:\u00222026-10-18T17:30:00.000Z\u0022,\u0022status\u0022:\u0022FINALIZADO\u0022,\u0022servico_catalogo_id\u0022:null,\u0022mao_de_obra\u0022:null,\u0022ordem_servico_criada\u0022:false,\u0022cliente_nome\u0022:\u0022Gabriel Pavelski\u0022,\u0022mecanico_nome\u0022:\u0022Cleiton\u0022,\u0022veiculo_nome\u0022:\u0022Volkswagen Gol G8\u0022,\u0022veiculo_placa\u0022:\u0022ABC1D23\u0022,\u0022servico_nome\u0022:null,\u0022servico_duracao_horas\u0022:null,\u0022servico_preco\u0022:null,\u0022itens_atendimento\u0022:[]}]",
+        "durationMs": 94
+      },
+      {
+        "name": "service-orders-api-http",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n[]",
+        "durationMs": 43
       },
       {
         "name": "catalog-api-http",
@@ -89,7 +101,7 @@
         "skippedReason": null,
         "exitCode": null,
         "outputSample": "HTTP 200\n[{\u0022id\u0022:1,\u0022nome\u0022:\u0022Alinhamento e Balanceamento\u0022,\u0022categoria\u0022:\u0022Suspens\u00E3o\u0022,\u0022descricao\u0022:\u0022Alinhamento completo e balanceamento das quatro rodas.\u0022,\u0022preco\u0022:\u0022150.00\u0022,\u0022duracao_horas\u0022:\u00221.00\u0022,\u0022ativo\u0022:true},{\u0022id\u0022:2,\u0022nome\u0022:\u0022Diagn\u00F3stico de Inje\u00E7\u00E3o Eletr\u00F4nica\u0022,\u0022categoria\u0022:\u0022El\u00E9trica\u0022,\u0022descricao\u0022:\u0022Leitura de erros, teste de sensores e bicos injetores.\u0022,\u0022preco\u0022:\u0022180.00\u0022,\u0022duracao_horas\u0022:\u00221.00\u0022,\u0022ativo\u0022:true},{\u0022id\u0022:4,\u0022nome\u0022:\u0022Revis\u00E3o de Freios\u0022,\u0022categoria\u0022:\u0022Freios\u0022,\u0022descricao\u0022:\u0022Inspe\u00E7\u00E3o e troca de pastilhas, discos e fluido de freio.\u0022,\u0022preco\u0022:\u0022260.00\u0022,\u0022duracao_horas\u0022:\u00221.00\u0022,\u0022ativo\u0022:true},{\u0022id\u0022:3,\u0022nome\u0022:\u0022Revis\u00E3o Geral Preventiva\u0022,\u0022categoria\u0022:\u0022Manuten\u00E7\u00E3o\u0022,\u0022descricao\u0022:\u0022Check-up completo: suspens\u00E3o, freios, fluidos e correias.\u0022,\u0022preco\u0022:\u0022890.00\u0022,\u0022duracao_horas\u0022:\u00221.00\u0022,\u0022ativo\u0022:true},{\u0022id\u0022:5,\u0022nome\u0022:\u0022Troca de Correia Dentada\u0022,\u0022categoria\u0022:\u0022Motor\u0022,\u0022descricao\u0022:\u0022Substitui\u00E7\u00E3o da correia dentada, tensores e polias.\u0022,\u0022preco\u0022:\u0022680.00\u0022,\u0022duracao_horas\u0022:\u00221.00\u0022,\u0022ativo\u0022:true},{\u0022id\u0022:6,\u0022nome\u0022:\u0022Troca de \u00D3leo e Filtros\u0022,\u0022categoria\u0022:\u0022Manuten\u00E7\u00E3o\u0022,\u0022descricao\u0022:\u0022Troca de \u00F3leo do motor, filtro de \u00F3leo e filtro de ar.\u0022,\u0022preco\u0022:\u0022350.00\u0022,\u0022duracao_horas\u0022:\u00221.00\u0022,\u0022ativo\u0022:true}]",
-        "durationMs": 35
+        "durationMs": 32
       }
     ],
     "executions": [
@@ -115,7 +127,7 @@
         "packageManagerExecutable": null,
         "packageManagerVersion": null,
         "cleanup": {
-          "RootProcessId": 13772,
+          "RootProcessId": 19836,
           "Completed": true,
           "ProcessesObserved": 4,
           "ProcessesTerminated": 0,
@@ -144,10 +156,10 @@
         "packageManagerExecutable": null,
         "packageManagerVersion": null,
         "cleanup": {
-          "RootProcessId": 20380,
+          "RootProcessId": 22172,
           "Completed": true,
           "ProcessesObserved": 4,
-          "ProcessesTerminated": 0,
+          "ProcessesTerminated": 1,
           "Failure": null
         }
       },
@@ -172,7 +184,7 @@
         "packageManagerExecutable": null,
         "packageManagerVersion": null,
         "cleanup": {
-          "RootProcessId": 23340,
+          "RootProcessId": 11064,
           "Completed": true,
           "ProcessesObserved": 4,
           "ProcessesTerminated": 0,
@@ -199,7 +211,7 @@
         "packageManagerExecutable": null,
         "packageManagerVersion": null,
         "cleanup": {
-          "RootProcessId": 2580,
+          "RootProcessId": 5308,
           "Completed": true,
           "ProcessesObserved": 2,
           "ProcessesTerminated": 2,
@@ -226,7 +238,34 @@
         "packageManagerExecutable": null,
         "packageManagerVersion": null,
         "cleanup": {
-          "RootProcessId": 9636,
+          "RootProcessId": 24836,
+          "Completed": true,
+          "ProcessesObserved": 2,
+          "ProcessesTerminated": 2,
+          "Failure": null
+        }
+      },
+      {
+        "source": "service-orders-api-http",
+        "resolvedExecutable": "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+        "args": [
+          "compose",
+          "logs",
+          "--follow",
+          "--tail=0",
+          "backend"
+        ],
+        "cwd": "C:\\Users\\gabri\\OneDrive\\Documentos\\Projeto-Design-Arquitetura",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": null,
+        "nodeVersion": null,
+        "packageManager": null,
+        "packageManagerExecutable": null,
+        "packageManagerVersion": null,
+        "cleanup": {
+          "RootProcessId": 14332,
           "Completed": true,
           "ProcessesObserved": 2,
           "ProcessesTerminated": 2,
@@ -253,7 +292,7 @@
         "packageManagerExecutable": null,
         "packageManagerVersion": null,
         "cleanup": {
-          "RootProcessId": 8712,
+          "RootProcessId": 13432,
           "Completed": true,
           "ProcessesObserved": 2,
           "ProcessesTerminated": 2,

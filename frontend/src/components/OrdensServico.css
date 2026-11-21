@@ -1,0 +1,245 @@
+.ordens-servico {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ordens-servico-cabecalho {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.main-content .content-body .ordens-servico-cabecalho h2 {
+  margin: 0;
+  color: #172033;
+  font-family: inherit;
+  font-size: 1.3rem;
+  font-weight: 650;
+}
+
+.ordens-servico-cabecalho p {
+  margin: 5px 0 0;
+  color: #718096;
+}
+
+.ordens-servico-filtro {
+  display: block;
+  width: min(100%, 252px);
+  flex: 0 0 252px;
+}
+
+.ordens-servico .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+}
+
+.ordens-servico-filtro select {
+  width: 100%;
+  min-height: 38px;
+  padding: 7px 34px 7px 11px;
+  color: #263445;
+  font: inherit;
+  background-color: #fff;
+  border: 1px solid #cbd5df;
+  border-radius: 11px;
+}
+
+.ordens-servico-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ordem-servico-card {
+  padding: 18px;
+  background: #fff;
+  border: 1px solid #dce2e9;
+  border-radius: 16px;
+}
+
+.ordem-servico-identificacao {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.main-content .content-body .ordem-servico-identificacao h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  color: #172033;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.ordem-servico-identificacao h3 svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  fill: none;
+  stroke: #f05a1a;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.ordem-servico-identificacao p {
+  margin: 4px 0 0;
+  color: #647895;
+  font-size: 0.9rem;
+}
+
+.ordem-servico-status {
+  flex: 0 0 auto;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.ordem-servico-status.status-aberta {
+  color: #075985;
+  background: #e0f2fe;
+}
+
+.ordem-servico-status.status-andamento {
+  color: #a64b00;
+  background: #fef3c7;
+}
+
+.ordem-servico-diagnostico {
+  margin: 13px 0;
+  padding: 10px 12px;
+  color: #647895;
+  background: #f8fafc;
+  border-radius: 11px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.ordem-servico-resumo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.ordem-servico-resumo p {
+  margin: 0;
+  color: #647895;
+  font-size: 0.9rem;
+}
+
+.ordem-servico-resumo p strong {
+  color: #253348;
+  font-weight: 650;
+}
+
+.ordem-servico-total {
+  color: #172033;
+  font-size: 1.05rem;
+  white-space: nowrap;
+}
+
+.ordem-servico-acoes {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+
+.main-content .content-body .ordem-servico-acoes button {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 11px;
+  color: #18212d;
+  font-size: 0.88rem;
+  font-weight: 500;
+  background: #f8fafc;
+  border: 1px solid #dce3eb;
+  border-radius: 10px;
+  transform: none;
+}
+
+.main-content .content-body .ordem-servico-acoes button:hover {
+  background: #eef2f6;
+}
+
+.ordem-servico-acoes svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.ordens-servico-vazio {
+  margin: 0;
+  padding: 30px 18px;
+  color: #718096;
+  background: #fff;
+  border: 1px dashed #cbd5df;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.ordens-servico-mensagem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 13px;
+  color: #a12622;
+  background: #fce8e6;
+  border: 1px solid #fad2cf;
+  border-radius: 9px;
+}
+
+.ordens-servico-mensagem button {
+  padding: 5px 9px;
+  color: inherit;
+  background: #fff;
+  border: 1px solid #efb8b2;
+  border-radius: 7px;
+}
+
+@media (max-width: 600px) {
+  .ordens-servico-cabecalho {
+    flex-direction: column;
+  }
+
+  .ordens-servico-filtro {
+    width: 100%;
+    flex-basis: auto;
+  }
+
+  .ordem-servico-card {
+    padding: 14px;
+  }
+
+  .ordem-servico-identificacao {
+    flex-direction: column-reverse;
+    gap: 8px;
+  }
+
+  .ordem-servico-resumo {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+}

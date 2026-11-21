@@ -127,6 +127,16 @@ const listarAgendamentosFinalizados = async (req, res) => {
   }
 };
 
+const listarOrdensServico = async (req, res) => {
+  try {
+    const ordensServico = await agendamentoModel.getOrdensServico();
+    return res.status(200).json(ordensServico);
+  } catch (error) {
+    console.error('Erro ao buscar ordens de serviço:', error);
+    return res.status(500).json({ error: 'Erro ao buscar ordens de serviço.' });
+  }
+};
+
 const adicionarAgendamento = async (req, res) => {
   const agendamento = prepararAgendamento(req.body || {});
   if (!agendamento) {
@@ -264,6 +274,7 @@ const salvarAtendimento = async (req, res) => {
 module.exports = {
   listarAgendamentos,
   listarAgendamentosFinalizados,
+  listarOrdensServico,
   adicionarAgendamento,
   editarAgendamento,
   excluirAgendamento,

@@ -55,6 +55,17 @@
       "timeoutSeconds": 60
     },
     {
+      "name": "service-orders-api-http",
+      "kind": "http-probe",
+      "startCommand": "docker",
+      "startArgs": ["compose", "logs", "--follow", "--tail=0", "backend"],
+      "cwd": "C:\\Users\\gabri\\OneDrive\\Documentos\\Projeto-Design-Arquitetura",
+      "url": "http://localhost:3000/api/agendamentos/ordens-servico",
+      "verificationMethod": "http-status",
+      "expected": "200",
+      "timeoutSeconds": 60
+    },
+    {
       "name": "catalog-api-http",
       "kind": "http-probe",
       "startCommand": "docker",

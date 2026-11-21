@@ -11,6 +11,7 @@ const getAllAgendamentos = async () => {
       v.placa AS veiculo_placa,
       s.nome AS servico_nome,
       s.duracao_horas AS servico_duracao_horas,
+      s.preco AS servico_preco,
       a.mao_de_obra,
       COALESCE((
         SELECT json_agg(json_build_object(
@@ -51,6 +52,47 @@ const getAgendamentosFinalizados = async () => {
     LEFT JOIN veiculos v ON a.veiculo_id = v.id
     WHERE a.status = 'FINALIZADO'
     ORDER BY a.data_hora DESC
+  `);
+  return result.rows;
+};
+
+const getOrdensServico = async () => {
+  const result = await pool.query(`
+    SELECT
+      a.id,
+      a.status,
+      a.data_hora,
+      a.detalhes_tecnicos,
+      a.mao_de_obra,
+      a.cliente_id,
+      a.veiculo_id,
+      a.mecanico_id,
+      a.servico_catalogo_id,
+      c.nome AS cliente_nome,
+      m.nome AS mecanico_nome,
+      v.marca || ' ' || v.modelo AS veiculo_nome,
+      v.placa AS veiculo_placa,
+      s.nome AS servico_nome,
+      s.preco AS servico_preco,
+      COUNT(ap.id)::integer AS quantidade_pecas,
+      COALESCE(a.mao_de_obra, 0) + COALESCE(SUM(ap.quantidade * ap.preco_unitario), 0) AS total_atendimento,
+      COALESCE(json_agg(json_build_object(
+        'id', ap.id,
+        'nome', ap.nome,
+        'quantidade', ap.quantidade,
+        'preco_unitario', ap.preco_unitario,
+        'status', ap.status
+      )) FILTER (WHERE ap.id IS NOT NULL), '[]'::json) AS itens_atendimento
+    FROM agendamentos a
+    LEFT JOIN clientes c ON a.cliente_id = c.id
+    LEFT JOIN mecanicos m ON a.mecanico_id = m.id
+    LEFT JOIN veiculos v ON a.veiculo_id = v.id
+    LEFT JOIN servicos_catalogo s ON a.servico_catalogo_id = s.id
+    LEFT JOIN atendimento_pecas ap ON ap.agendamento_id = a.id
+    WHERE a.ordem_servico_criada = TRUE
+      AND a.status IN ('AGENDADO', 'EM ANDAMENTO')
+    GROUP BY a.id, c.nome, m.nome, v.marca, v.modelo, v.placa, s.nome, s.preco
+    ORDER BY a.data_hora DESC, a.id DESC
   `);
   return result.rows;
 };
@@ -194,7 +236,8 @@ const updateAtendimento = async (id, atendimento) => {
     await client.query('BEGIN');
     const result = await client.query(
       `UPDATE agendamentos
-       SET status = $1, mecanico_id = $2, mao_de_obra = $3, detalhes_tecnicos = $4
+       SET status = $1, mecanico_id = $2, mao_de_obra = $3,
+           detalhes_tecnicos = $4, ordem_servico_criada = TRUE
        WHERE id = $5
        RETURNING id`,
       [
@@ -234,6 +277,7 @@ const updateAtendimento = async (id, atendimento) => {
 module.exports = {
   getAllAgendamentos,
   getAgendamentosFinalizados,
+  getOrdensServico,
   createAgendamento,
   updateAgendamento,
   deleteAgendamento,

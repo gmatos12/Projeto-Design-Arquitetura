@@ -57,6 +57,7 @@ CREATE TABLE agendamentos (
     servico_catalogo_id INTEGER REFERENCES servicos_catalogo(id),
     detalhes_tecnicos TEXT,
     mao_de_obra NUMERIC(10, 2) CHECK (mao_de_obra >= 0),
+    ordem_servico_criada BOOLEAN NOT NULL DEFAULT FALSE,
     data_hora TIMESTAMP NOT NULL,
     status VARCHAR(20) DEFAULT 'AGENDADO'
 );

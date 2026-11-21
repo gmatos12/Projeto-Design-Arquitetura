@@ -64,6 +64,10 @@ const iniciarServidor = async () => {
       CHECK (mao_de_obra >= 0)
     `);
     await pool.query(`
+      ALTER TABLE agendamentos
+      ADD COLUMN IF NOT EXISTS ordem_servico_criada BOOLEAN NOT NULL DEFAULT FALSE
+    `);
+    await pool.query(`
       UPDATE agendamentos a
       SET mao_de_obra = s.preco
       FROM servicos_catalogo s

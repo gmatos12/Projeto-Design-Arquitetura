@@ -8,6 +8,7 @@ import Veiculos from './components/Veiculos';
 import Mecanicos from './components/Mecanicos';
 import ServicosFinalizados from './components/ServicosFinalizados';
 import CatalogoServicos from './components/CatalogoServicos';
+import OrdensServico from './components/OrdensServico';
 
 function App() {
   const [abaAtiva, setAbaAtiva] = useState('inicio');
@@ -25,6 +26,7 @@ function App() {
           <li className={abaAtiva === 'inicio' ? 'sidebar-item ativo' : 'sidebar-item'} onClick={() => setAbaAtiva('inicio')}> Início</li>
           <li className={abaAtiva === 'clientes' ? 'sidebar-item ativo' : 'sidebar-item'} onClick={() => setAbaAtiva('clientes')}> Clientes</li>
           <li className={abaAtiva === 'servicos' ? 'sidebar-item ativo' : 'sidebar-item'} onClick={() => setAbaAtiva('servicos')}> Agendar Serviços</li>
+          <li className={abaAtiva === 'ordens' ? 'sidebar-item ativo' : 'sidebar-item'} onClick={() => setAbaAtiva('ordens')}>Ordens de Serviço</li>
           <li className={abaAtiva === 'veiculos' ? 'sidebar-item ativo' : 'sidebar-item'} onClick={() => setAbaAtiva('veiculos')}> Veículos</li>
           <li className={abaAtiva === 'mecanicos' ? 'sidebar-item ativo' : 'sidebar-item'} onClick={() => setAbaAtiva('mecanicos')}>Mecânicos</li>
           <li className={abaAtiva === 'catalogo' ? 'sidebar-item ativo' : 'sidebar-item'} onClick={() => setAbaAtiva('catalogo')}>Catálogo de Serviços</li>
@@ -48,6 +50,7 @@ function App() {
           {abaAtiva === 'inicio' && <Dashboard />}
           {abaAtiva === 'clientes' && <Clientes />}
           {abaAtiva === 'servicos' && <Servicos />}
+          {abaAtiva === 'ordens' && <OrdensServico />}
           {abaAtiva === 'veiculos' && <Veiculos />}
           {abaAtiva === 'mecanicos' && <Mecanicos />}
           {abaAtiva === 'catalogo' && <CatalogoServicos />}
