@@ -18,19 +18,54 @@ function App() {
     return <Login aoLogar={() => setAutenticado(true)} />;
   }
 
+  const itensMenu = [
+    { id: 'inicio', rotulo: 'Visão Geral', icone: 'inicio' },
+    { id: 'servicos', rotulo: 'Agenda e Horários', icone: 'agenda' },
+    { id: 'ordens', rotulo: 'Ordens de Serviço', icone: 'ordens' },
+    { id: 'clientes', rotulo: 'Clientes', icone: 'clientes' },
+    { id: 'veiculos', rotulo: 'Veículos', icone: 'veiculos' },
+    { id: 'catalogo', rotulo: 'Catálogo de Serviços', icone: 'catalogo' },
+    { id: 'mecanicos', rotulo: 'Mecânicos', icone: 'mecanicos' },
+    { id: 'finalizados', rotulo: 'Serviços Finalizados', icone: 'finalizados' }
+  ];
+
   return (
     <div className="dashboard-container">
       <aside className="sidebar">
-        <div className="sidebar-logo">AutoTech Garage</div>
+        <div className="sidebar-logo">
+          <span className="sidebar-logo-icone" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3.5 17.5a2.1 2.1 0 0 0 3 3l4.8-4.8a5 5 0 0 0 6.4-6.4l-3.1 3.1-3.2-3.2 3.3-2.9Z" />
+            </svg>
+          </span>
+          <span className="sidebar-logo-texto">
+            <strong>OficinaPro</strong>
+            <span>Gestão de Oficina</span>
+          </span>
+        </div>
         <ul className="sidebar-menu">
-          <li className={abaAtiva === 'inicio' ? 'sidebar-item ativo' : 'sidebar-item'} onClick={() => setAbaAtiva('inicio')}> Início</li>
-          <li className={abaAtiva === 'clientes' ? 'sidebar-item ativo' : 'sidebar-item'} onClick={() => setAbaAtiva('clientes')}> Clientes</li>
-          <li className={abaAtiva === 'servicos' ? 'sidebar-item ativo' : 'sidebar-item'} onClick={() => setAbaAtiva('servicos')}> Agendar Serviços</li>
-          <li className={abaAtiva === 'ordens' ? 'sidebar-item ativo' : 'sidebar-item'} onClick={() => setAbaAtiva('ordens')}>Ordens de Serviço</li>
-          <li className={abaAtiva === 'veiculos' ? 'sidebar-item ativo' : 'sidebar-item'} onClick={() => setAbaAtiva('veiculos')}> Veículos</li>
-          <li className={abaAtiva === 'mecanicos' ? 'sidebar-item ativo' : 'sidebar-item'} onClick={() => setAbaAtiva('mecanicos')}>Mecânicos</li>
-          <li className={abaAtiva === 'catalogo' ? 'sidebar-item ativo' : 'sidebar-item'} onClick={() => setAbaAtiva('catalogo')}>Catálogo de Serviços</li>
-          <li className={abaAtiva === 'finalizados' ? 'sidebar-item ativo' : 'sidebar-item'} onClick={() => setAbaAtiva('finalizados')}>Serviços Finalizados</li>
+          {itensMenu.map(item => (
+            <li key={item.id}>
+              <button
+                type="button"
+                className={abaAtiva === item.id ? 'sidebar-item ativo' : 'sidebar-item'}
+                onClick={() => setAbaAtiva(item.id)}
+                aria-current={abaAtiva === item.id ? 'page' : undefined}
+              >
+                <svg className="sidebar-item-icone" aria-hidden="true" viewBox="0 0 24 24">
+                  {item.icone === 'inicio' && <><rect x="4" y="4" width="6" height="6" rx="1" /><rect x="14" y="4" width="6" height="6" rx="1" /><rect x="4" y="14" width="6" height="6" rx="1" /><rect x="14" y="14" width="6" height="6" rx="1" /></>}
+                  {item.icone === 'agenda' && <><rect x="4" y="6" width="16" height="14" rx="2" /><path d="M8 3v6M16 3v6M4 10h16" /></>}
+                  {item.icone === 'ordens' && <path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3.5 17.5a2.1 2.1 0 0 0 3 3l4.8-4.8a5 5 0 0 0 6.4-6.4l-3.1 3.1-3.2-3.2 3.3-2.9Z" />}
+                  {item.icone === 'clientes' && <><path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20" /><circle cx="9.5" cy="7" r="4" /><path d="M17 11a4 4 0 0 0 0-8M21 20v-1.5a4 4 0 0 0-3-3.9" /></>}
+                  {item.icone === 'veiculos' && <><path d="m3 13 1.5-5h13l3 5v5h-2a2 2 0 0 1-4 0H9a2 2 0 0 1-4 0H3v-5Z" /><path d="M5 13h14M7 8l1-3h8l2 3" /></>}
+                  {item.icone === 'catalogo' && <><path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z" /><path d="m3 12 9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" /></>}
+                  {item.icone === 'mecanicos' && <><circle cx="9" cy="7" r="4" /><path d="M3 21v-2a6 6 0 0 1 11-3.2M16 18l2 2 4-5" /></>}
+                  {item.icone === 'finalizados' && <><rect x="5" y="4" width="14" height="17" rx="2" /><path d="M9 4.5h6M8 11h8M8 15h4l2 2 4-4" /></>}
+                </svg>
+                <span>{item.rotulo}</span>
+              </button>
+            </li>
+          ))}
         </ul>
       </aside>
 

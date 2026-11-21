@@ -328,7 +328,7 @@ function Mecanicos() {
                     id="mecanico-telefone"
                     name="telefone"
                     type="tel"
-                    placeholder="(11) 91234-5678"
+                    placeholder="(47) 91234-5678"
                     value={form.telefone}
                     onChange={alterarTelefone}
                   />
