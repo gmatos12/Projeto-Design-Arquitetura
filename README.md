@@ -4,9 +4,13 @@ Projeto de sistema de agendamentos de serviços para uma oficina mecânica.
 
 ## Como rodar o projeto
 
-### Requisito
+### Pré Requisitos
 
-- Docker Desktop instalado e em execucao
+Antes de iniciar, certifique-se de ter instalado em sua máquina:
+
+Node.js (versão 18 ou superior) e npm
+
+Docker ou PostgreSQL instalado localmente (com pgAdmin 4)
 
 ### Passo a passo
 
@@ -35,3 +39,9 @@ Ver logs:
 ```bash
 docker-compose logs -f
 ```
+
+### ACESSO AO SISTEMA 
+
+Usuário: admin
+
+Senha: oficina123

@@ -19,14 +19,14 @@
 }
 
 .finalizados-heading p {
-  color: #718078;
+  color: #050505;
 }
 
 .finalizados-count {
   flex: 0 0 auto;
   padding: 7px 10px;
-  color: #32644b;
-  background: #e6f3e9;
+  color: #ffffff;
+  background: #e9570c;
   border-radius: 4px;
   font-size: 0.85rem;
   font-weight: 700;
@@ -40,8 +40,8 @@
 .finalizado-item {
   padding: 18px;
   background: #fbfcfb;
-  border: 1px solid #e3eae4;
-  border-left: 3px solid #5e9671;
+  border: 1px solid #e8e6e6;
+  border-left: 3px solid #e9570c;
   border-radius: 4px;
 }
 
@@ -53,12 +53,12 @@
 }
 
 .finalizado-item-heading strong {
-  color: #2e3c36;
+  color: #0c0c0c;
   font-size: 1rem;
 }
 
 .finalizado-item-heading time {
-  color: #718078;
+  color: #0d0d0d;
   font-size: 0.85rem;
 }
 
@@ -73,7 +73,7 @@
 
 .finalizado-descricao {
   margin: 14px 0;
-  color: #46574e;
+  color: #090909;
   font-weight: 600;
 }
 
@@ -86,19 +86,19 @@
 .finalizado-detalhes span {
   display: grid;
   gap: 4px;
-  color: #718078;
+  color: #090909;
   font-size: 0.88rem;
 }
 
 .finalizado-detalhes strong {
-  color: #46574e;
+  color: #121212;
   font-size: 0.78rem;
 }
 
 .finalizados-empty,
 .finalizados-message {
   padding: 18px;
-  color: #718078;
+  color: #eaa00e;
   background: #f7f9f7;
   border: 1px solid #e7ece7;
   border-radius: 4px;

@@ -21,22 +21,22 @@
 .dashboard-panel-heading h2,
 .calendar-heading h2 {
   margin: 0 0 5px;
-  color: #2e3c36;
+  color: #040404;
   font-family: Georgia, 'Times New Roman', serif;
   font-size: 1.35rem;
 }
 
 .dashboard-panel-heading p,
 .calendar-heading p {
-  color: #718078;
+  color: #090909;
   font-size: 0.9rem;
 }
 
 .dashboard-count {
   flex: 0 0 auto;
   padding: 6px 10px;
-  color: #3f7059;
-  background: #edf5ef;
+  color: #f9f9fa;
+  background: #e9570c;
   border-radius: 4px;
   font-size: 0.82rem;
   font-weight: 650;
@@ -56,8 +56,8 @@
 
 .today-table th {
   padding: 11px 12px;
-  color: #46574e;
-  background: #f0f4f1;
+  color: #0f0e0e;
+  background: #f4f3f0;
   font-size: 0.84rem;
   font-weight: 650;
 }
@@ -82,7 +82,7 @@
 }
 
 .today-table .today-time {
-  color: #47765f;
+  color: #080808;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -125,7 +125,7 @@
 
 .dashboard-empty {
   height: 76px;
-  color: #718078 !important;
+  color: #161615 !important;
   text-align: center;
 }
 
@@ -168,9 +168,9 @@
 .calendar-controls button {
   min-height: 34px;
   padding: 0 10px;
-  color: #47765f;
-  background: #f5f8f5;
-  border: 1px solid #dce6de;
+  color: #070707;
+  background: #f8f8f5;
+  border: 1px solid #f4d7a2;
   border-radius: 4px;
   font-size: 0.82rem;
   font-weight: 600;
@@ -235,7 +235,7 @@
 
 .calendar-day.today .calendar-day-number {
   color: #fff;
-  background: #47765f;
+  background: #e9570c;
   font-weight: 700;
 }
 
