@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import './Mecanicos.css';
 
-const API_URL = 'http://localhost:3000/api/mecanicos';
+const API_URL = '/api/mecanicos';
 
 const FORMULARIO_VAZIO = {
   nome: '',

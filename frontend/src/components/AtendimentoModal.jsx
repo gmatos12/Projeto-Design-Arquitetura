@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-const API = 'http://localhost:3000/api';
+const API = '/api';
 
 const formatarValor = (valor) => Number(valor).toLocaleString('pt-BR', {
   style: 'currency',

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import './Clientes.css';
 
-const API = 'http://localhost:3000/api';
+const API = '/api';
 
 const FORMULARIO_VAZIO = {
   nome: '',

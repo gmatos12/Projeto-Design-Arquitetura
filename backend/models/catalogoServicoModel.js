@@ -78,10 +78,7 @@ const updateServico = async (id, servico) => {
 };
 
 const seedServicosPadrao = async () => {
-  const client = await pool.connect();
-
-  try {
-    await client.query('BEGIN');
+  await pool.transaction(async (client) => {
     const existentes = await client.query(
       'SELECT EXISTS (SELECT 1 FROM servicos_catalogo) AS possui_servicos'
     );
@@ -102,14 +99,7 @@ const seedServicosPadrao = async () => {
         );
       }
     }
-
-    await client.query('COMMIT');
-  } catch (error) {
-    await client.query('ROLLBACK');
-    throw error;
-  } finally {
-    client.release();
-  }
+  });
 };
 
 module.exports = {

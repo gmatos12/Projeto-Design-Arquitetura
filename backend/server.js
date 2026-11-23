@@ -1,5 +1,7 @@
 const express = require('express');
 const cors = require('cors');
+const fs = require('node:fs');
+const path = require('node:path');
 const pool = require('./db');
 
 // Importação das Rotas
@@ -24,8 +26,9 @@ app.use('/api/catalogo-servicos', catalogoServicoRoutes);
 
 const PORT = process.env.PORT || 3000;
 
-const iniciarServidor = async () => {
+const iniciarServidor = async ({ host = '0.0.0.0', port = PORT } = {}) => {
   try {
+    await pool.init();
     await pool.query(`
       ALTER TABLE clientes
       ADD COLUMN IF NOT EXISTS endereco VARCHAR(250),
@@ -86,13 +89,28 @@ const iniciarServidor = async () => {
       )
     `);
 
-    app.listen(PORT, () => {
-      console.log(`Servidor rodando na porta ${PORT}`);
+    const frontendDist = path.resolve(__dirname, '../frontend/dist');
+    if (fs.existsSync(frontendDist)) {
+      app.use(express.static(frontendDist));
+    }
+
+    return await new Promise((resolve, reject) => {
+      const server = app.listen(port, host, () => {
+        console.log(`Servidor rodando em http://${host}:${server.address().port}`);
+        resolve(server);
+      });
+      server.once('error', reject);
     });
   } catch (error) {
     console.error('Erro ao preparar o esquema do banco de dados:', error);
-    process.exit(1);
+    throw error;
   }
 };
 
-iniciarServidor();
+if (require.main === module) {
+  iniciarServidor().catch(() => {
+    process.exitCode = 1;
+  });
+}
+
+module.exports = { iniciarServidor, pool };

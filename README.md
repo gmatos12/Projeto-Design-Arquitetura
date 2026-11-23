@@ -1,47 +1,51 @@
-# Projeto-Design-Arquitetura
+# OficinaPro
 
-Projeto de sistema de agendamentos de serviços para uma oficina mecânica.
+Sistema de gestão de agendamentos e serviços para oficina mecânica, disponível como aplicativo desktop para Windows. O app abre em uma janela própria, sem navegador, e usa um PostgreSQL embutido, sem Docker ou instalação de banco de dados.
 
-## Como rodar o projeto
+## Gerar o instalador do Windows
 
-### Pré Requisitos
-
-Antes de iniciar, certifique-se de ter instalado em sua máquina:
-
-Node.js (versão 18 ou superior) e npm
-
-Docker ou PostgreSQL instalado localmente (com pgAdmin 4)
-
-### Passo a passo
-
-1. Abra o terminal na raiz do projeto.
-2. Execute o comando abaixo para subir frontend, backend e banco de dados:
+Na raiz do projeto, com Node.js 20.19 ou superior instalado:
 
 ```bash
-docker-compose up -d --build
+npm install
+npm run dist
 ```
 
-3. Acesse a aplicacao:
-   - Frontend: http://localhost:5173
-   - Backend: http://localhost:3000
-   - pgAdmin (Banco de dados): http://localhost:5050
+O instalador será criado na pasta `dist-installer`. Depois de instalado, o OficinaPro pode ser aberto pelo menu Iniciar e não precisa de Node.js, Docker ou acesso à internet para funcionar.
 
-### Comandos uteis
-
-Deletar o ambiente:
+Para executar o aplicativo sem gerar o instalador:
 
 ```bash
-docker-compose down
+npm run desktop
 ```
 
-Ver logs:
+## Dados locais
+
+O banco de dados é criado automaticamente e salvo no perfil do usuário do Windows, dentro de `%APPDATA%\OficinaPro\dados`. Desinstalar ou atualizar o aplicativo não remove esses dados. Para fazer backup, feche o app e copie essa pasta para um local seguro.
+
+O banco usado anteriormente pelo Docker/PostgreSQL não é apagado, mas os dados dele não são importados automaticamente para o novo aplicativo.
+
+## Desenvolvimento
+
+Para iniciar a API:
 
 ```bash
-docker-compose logs -f
+cd backend
+npm install
+node server.js
 ```
 
-### ACESSO AO SISTEMA 
+Em outro terminal, inicie o frontend:
 
-Usuário: admin
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-Senha: oficina123
+O frontend de desenvolvimento encaminha as chamadas da API para `http://localhost:3000`.
+
+## Acesso ao sistema
+
+- Usuário: `admin`
+- Senha: `oficina123`

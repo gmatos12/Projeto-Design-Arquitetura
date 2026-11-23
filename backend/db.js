@@ -1,16 +1,48 @@
-const { Pool } = require('pg');
-require('dotenv').config();
+const fs = require('node:fs');
+const path = require('node:path');
 
-const pool = new Pool({
-    user: process.env.DB_USER,
-    host: process.env.DB_HOST,
-    database: process.env.DB_NAME,
-    password: process.env.DB_PASSWORD,
-    port: process.env.DB_PORT,
+let databasePromise;
+
+const getDatabase = async () => {
+  if (!databasePromise) {
+    const { PGlite } = await import('@electric-sql/pglite');
+    const dataDirectory = process.env.APP_DATA_DIR || path.join(__dirname, 'data');
+    fs.mkdirSync(dataDirectory, { recursive: true });
+    databasePromise = PGlite.create(path.join(dataDirectory, 'database'));
+  }
+
+  return databasePromise;
+};
+
+const normalizeResult = (result) => ({
+  ...result,
+  rowCount: result.affectedRows ?? result.rows?.length ?? 0
 });
 
-pool.on('connect', () => {
-    console.log('Banco de Dados conectado com sucesso!');
-});
+const query = async (text, params) => {
+  const database = await getDatabase();
+  return normalizeResult(await database.query(text, params));
+};
 
-module.exports = pool;
+const transaction = async (callback) => {
+  const database = await getDatabase();
+  return database.transaction(async (tx) => callback({
+    query: async (text, params) => normalizeResult(await tx.query(text, params))
+  }));
+};
+
+const init = async () => {
+  const database = await getDatabase();
+  const schema = fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf8');
+  await database.exec(schema);
+};
+
+const close = async () => {
+  if (databasePromise) {
+    const database = await databasePromise;
+    await database.close();
+    databasePromise = null;
+  }
+};
+
+module.exports = { query, transaction, init, close };

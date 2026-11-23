@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import './Dashboard.css';
 
-const API_URL = 'http://localhost:3000/api';
+const API_URL = '/api';
 const diasDaSemana = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
 const statusDisponiveis = ['AGENDADO', 'EM ANDAMENTO', 'FINALIZADO'];
 

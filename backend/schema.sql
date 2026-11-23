@@ -1,5 +1,5 @@
 -- 1. Tabela de Clientes
-CREATE TABLE clientes (
+CREATE TABLE IF NOT EXISTS clientes (
     id SERIAL PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
     telefone VARCHAR(20) NOT NULL,
@@ -10,7 +10,7 @@ CREATE TABLE clientes (
 );
 
 -- 2. Tabela de Veículos
-CREATE TABLE veiculos (
+CREATE TABLE IF NOT EXISTS veiculos (
     id SERIAL PRIMARY KEY,
     cliente_id INTEGER REFERENCES clientes(id) ON DELETE CASCADE,
     placa VARCHAR(10) UNIQUE NOT NULL,
@@ -22,7 +22,7 @@ CREATE TABLE veiculos (
 );
 
 -- 3. Tabela de Mecânicos 
-CREATE TABLE mecanicos (
+CREATE TABLE IF NOT EXISTS mecanicos (
     id SERIAL PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
     especialidade VARCHAR(100) NOT NULL DEFAULT 'Geral',
@@ -31,14 +31,14 @@ CREATE TABLE mecanicos (
 );
 
 -- 4. Tabela de Peças
-CREATE TABLE pecas (
+CREATE TABLE IF NOT EXISTS pecas (
     id SERIAL PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
     preco NUMERIC(10, 2) NOT NULL
 );
 
 -- 5. Catálogo de serviços oferecidos pela oficina
-CREATE TABLE servicos_catalogo (
+CREATE TABLE IF NOT EXISTS servicos_catalogo (
     id SERIAL PRIMARY KEY,
     nome VARCHAR(120) NOT NULL UNIQUE,
     categoria VARCHAR(80),
@@ -49,7 +49,7 @@ CREATE TABLE servicos_catalogo (
 );
 
 -- 6. Tabela Principal de Agendamentos (Ordem de Serviço)
-CREATE TABLE agendamentos (
+CREATE TABLE IF NOT EXISTS agendamentos (
     id SERIAL PRIMARY KEY,
     cliente_id INTEGER REFERENCES clientes(id),
     veiculo_id INTEGER REFERENCES veiculos(id),
@@ -63,7 +63,7 @@ CREATE TABLE agendamentos (
 );
 
 -- 7. Tabela auxiliar para peças de cada agendamento
-CREATE TABLE agendamento_pecas (
+CREATE TABLE IF NOT EXISTS agendamento_pecas (
     agendamento_id INTEGER REFERENCES agendamentos(id) ON DELETE CASCADE,
     peca_id INTEGER REFERENCES pecas(id),
     quantidade INTEGER NOT NULL DEFAULT 1,
@@ -71,7 +71,7 @@ CREATE TABLE agendamento_pecas (
 );
 
 -- Itens informados durante o atendimento, preservando nome e preço praticado
-CREATE TABLE atendimento_pecas (
+CREATE TABLE IF NOT EXISTS atendimento_pecas (
     id SERIAL PRIMARY KEY,
     agendamento_id INTEGER NOT NULL REFERENCES agendamentos(id) ON DELETE CASCADE,
     nome VARCHAR(120) NOT NULL,

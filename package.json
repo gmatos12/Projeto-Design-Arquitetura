@@ -1,0 +1,46 @@
+{
+  "name": "oficinapro-desktop",
+  "version": "1.0.5",
+  "private": true,
+  "description": "Aplicativo desktop para gestão de oficina mecânica",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "build": "npm --prefix frontend run build",
+    "desktop": "npm run build && electron .",
+    "dist": "npm run build && electron-builder --win nsis"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.3.14",
+    "cors": "^2.8.6",
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "electron": "^37.2.6",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "br.com.oficinapro.desktop",
+    "productName": "OficinaPro",
+    "directories": {
+      "output": "dist-installer"
+    },
+    "files": [
+      "desktop/**/*",
+      "build/icon.ico",
+      "backend/**/*",
+      "frontend/dist/**/*",
+      "package.json",
+      "!backend/node_modules/**",
+      "!backend/data/**",
+      "!**/*.test.js"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
