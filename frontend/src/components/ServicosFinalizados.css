@@ -11,15 +11,8 @@
 }
 
 .finalizados-heading {
+  justify-content: flex-end;
   margin-bottom: 22px;
-}
-
-.finalizados-heading h2 {
-  margin-bottom: 6px;
-}
-
-.finalizados-heading p {
-  color: #050505;
 }
 
 .finalizados-count {

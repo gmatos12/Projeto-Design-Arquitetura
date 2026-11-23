@@ -9,35 +9,77 @@ import Mecanicos from './components/Mecanicos';
 import ServicosFinalizados from './components/ServicosFinalizados';
 import CatalogoServicos from './components/CatalogoServicos';
 import OrdensServico from './components/OrdensServico';
+import logo from './assets/logo.jpg';
 
 function App() {
   const [abaAtiva, setAbaAtiva] = useState('inicio');
   const [autenticado, setAutenticado] = useState(false);
+  const dataHoje = new Date().toLocaleDateString('pt-BR', {
+    day: 'numeric',
+    month: 'long'
+  });
 
   if (!autenticado) {
     return <Login aoLogar={() => setAutenticado(true)} />;
   }
 
   const itensMenu = [
-    { id: 'inicio', rotulo: 'Visão Geral', icone: 'inicio' },
-    { id: 'servicos', rotulo: 'Agenda e Horários', icone: 'agenda' },
-    { id: 'ordens', rotulo: 'Ordens de Serviço', icone: 'ordens' },
-    { id: 'clientes', rotulo: 'Clientes', icone: 'clientes' },
-    { id: 'veiculos', rotulo: 'Veículos', icone: 'veiculos' },
-    { id: 'catalogo', rotulo: 'Catálogo de Serviços', icone: 'catalogo' },
-    { id: 'mecanicos', rotulo: 'Mecânicos', icone: 'mecanicos' },
-    { id: 'finalizados', rotulo: 'Serviços Finalizados', icone: 'finalizados' }
+    {
+      id: 'inicio',
+      rotulo: 'Visão Geral',
+      subtitulo: 'Resumo dos atendimentos e da rotina da oficina',
+      icone: 'inicio'
+    },
+    {
+      id: 'servicos',
+      rotulo: 'Agenda e Horários',
+      subtitulo: 'Organize os agendamentos e horários da oficina',
+      icone: 'agenda'
+    },
+    {
+      id: 'ordens',
+      rotulo: 'Ordens de Serviço',
+      subtitulo: 'Atendimentos registrados pela oficina',
+      icone: 'ordens'
+    },
+    {
+      id: 'clientes',
+      rotulo: 'Clientes',
+      subtitulo: 'Consulte e gerencie os clientes da oficina',
+      icone: 'clientes'
+    },
+    {
+      id: 'veiculos',
+      rotulo: 'Veículos',
+      subtitulo: 'Consulte e gerencie os veículos cadastrados',
+      icone: 'veiculos'
+    },
+    {
+      id: 'catalogo',
+      rotulo: 'Catálogo de Serviços',
+      subtitulo: 'Gerencie os serviços oferecidos pela oficina',
+      icone: 'catalogo'
+    },
+    {
+      id: 'mecanicos',
+      rotulo: 'Mecânicos',
+      subtitulo: 'Consulte e gerencie a equipe da oficina',
+      icone: 'mecanicos'
+    },
+    {
+      id: 'finalizados',
+      rotulo: 'Serviços Finalizados',
+      subtitulo: 'Consulte o histórico de serviços concluídos',
+      icone: 'finalizados'
+    }
   ];
+  const paginaAtiva = itensMenu.find(item => item.id === abaAtiva);
 
   return (
     <div className="dashboard-container">
       <aside className="sidebar">
         <div className="sidebar-logo">
-          <span className="sidebar-logo-icone" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3.5 17.5a2.1 2.1 0 0 0 3 3l4.8-4.8a5 5 0 0 0 6.4-6.4l-3.1 3.1-3.2-3.2 3.3-2.9Z" />
-            </svg>
-          </span>
+          <img className="sidebar-logo-imagem" src={logo} alt="" />
           <span className="sidebar-logo-texto">
             <strong>OficinaPro</strong>
             <span>Gestão de Oficina</span>
@@ -71,7 +113,7 @@ function App() {
 
       <main className="main-content">
         <header className="topbar">
-          <span className="topbar-title">Painel de Controle Principal</span>
+          <span className="topbar-title">Hoje, {dataHoje}</span>
 
           <button
             className="logout-button"
@@ -82,6 +124,12 @@ function App() {
         </header>
 
         <div className="content-body">
+          {abaAtiva !== 'ordens' && (
+            <header className="page-heading">
+              <h1>{paginaAtiva.rotulo}</h1>
+              <p>{paginaAtiva.subtitulo}</p>
+            </header>
+          )}
           {abaAtiva === 'inicio' && <Dashboard />}
           {abaAtiva === 'clientes' && <Clientes />}
           {abaAtiva === 'servicos' && <Servicos />}

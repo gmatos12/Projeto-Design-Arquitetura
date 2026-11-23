@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import './ServicosFinalizados.css';
 
-const API_URL = 'http://localhost:3000/api/agendamentos/finalizados';
+const API_URL = '/api/agendamentos/finalizados';
 
 function ServicosFinalizados() {
   const [agendamentos, setAgendamentos] = useState([]);
@@ -32,10 +32,6 @@ function ServicosFinalizados() {
   return (
     <section className="panel-box finalizados-panel">
       <div className="finalizados-heading">
-        <div>
-          <h2>Serviços Finalizados</h2>
-          <p>Histórico dos serviços concluídos pela oficina.</p>
-        </div>
         <span className="finalizados-count">
           {agendamentos.length} {agendamentos.length === 1 ? 'serviço' : 'serviços'}
         </span>

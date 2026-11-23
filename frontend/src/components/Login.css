@@ -5,7 +5,12 @@
   min-height: 100vh;
   padding: 24px;
   background-color: #0f172a;
-  background-image: #0f172a;
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.3), rgba(15, 23, 42, 0.3)),
+    url('../assets/fundo_login.jpg');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
 }
 
 .login-form {
