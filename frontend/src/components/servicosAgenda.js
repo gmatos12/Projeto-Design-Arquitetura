@@ -15,11 +15,29 @@ export const criarDataLocal = (valor) => {
 };
 
 export const horaDecimal = (valor) => {
-  const hora = /T(\d{2}):(\d{2})/.exec(String(valor));
-  return hora ? Number(hora[1]) + Number(hora[2]) / 60 : 0;
+  const data = new Date(valor);
+  return Number.isNaN(data.getTime())
+    ? 0
+    : data.getHours() + data.getMinutes() / 60;
 };
 
-export const dataAgendamento = (agendamento) => String(agendamento.data_hora).slice(0, 10);
+export const formatarHoraAgendamento = (valor) => {
+  const data = new Date(valor);
+  return Number.isNaN(data.getTime())
+    ? '--:--'
+    : data.toLocaleTimeString('pt-BR', {
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false
+    });
+};
+
+export const dataAgendamento = (agendamento) => {
+  const data = new Date(agendamento.data_hora);
+  return Number.isNaN(data.getTime())
+    ? String(agendamento.data_hora).slice(0, 10)
+    : dataLocalISO(data);
+};
 
 export const horarioJaPassou = (dataValor, hora, agora = new Date()) => (
   dataValor < dataLocalISO(agora) ||
@@ -32,10 +50,37 @@ export const duracaoAgendamento = (agendamento) => {
   return Number.isFinite(duracao) && duracao > 0 ? duracao : 1;
 };
 
-export const sobrepoeHorario = (inicio, duracao, agendamento) => {
-  const inicioExistente = horaDecimal(agendamento.data_hora);
-  const fimExistente = inicioExistente + duracaoAgendamento(agendamento);
-  return inicio < fimExistente && inicio + duracao > inicioExistente;
+const minutosUteisAte = (valor) => {
+  const data = new Date(valor);
+  if (Number.isNaN(data.getTime())) return null;
+
+  const diasDesdeSegunda = Math.floor(
+    (Date.UTC(data.getFullYear(), data.getMonth(), data.getDate()) - Date.UTC(1970, 0, 5)) /
+      86400000
+  );
+  const semanasCompletas = Math.floor(diasDesdeSegunda / 7);
+  const diaDaSemana = diasDesdeSegunda - semanasCompletas * 7;
+  const minutosPorDia = diaDaSemana < 5 ? 600 : diaDaSemana === 5 ? 240 : 0;
+  const minutosAntesDoDia = Array.from({ length: diaDaSemana }, (_, indice) =>
+    indice < 5 ? 600 : indice === 5 ? 240 : 0
+  ).reduce((total, minutos) => total + minutos, 0);
+  const minutosNoDia = data.getHours() * 60 + data.getMinutes() + data.getSeconds() / 60 - 480;
+
+  return semanasCompletas * 3240 + minutosAntesDoDia
+    + Math.max(0, Math.min(minutosPorDia, minutosNoDia));
+};
+
+export const sobrepoeHorario = (dataValor, hora, duracao, agendamento) => {
+  const inicioNovo = minutosUteisAte(
+    `${dataValor}T${String(hora).padStart(2, '0')}:00:00`
+  );
+  const inicioExistente = minutosUteisAte(agendamento.data_hora);
+
+  if (inicioNovo === null || inicioExistente === null) return false;
+
+  const fimNovo = inicioNovo + duracao * 60;
+  const fimExistente = inicioExistente + duracaoAgendamento(agendamento) * 60;
+  return inicioNovo < fimExistente && fimNovo > inicioExistente;
 };
 
 export const horarioPodeSerSelecionado = ({
@@ -57,7 +102,8 @@ export const horarioPodeSerSelecionado = ({
   const horaAtual = agora.getHours() + agora.getMinutes() / 60;
 
   if (
-    hora + duracao > horaFechamento ||
+    hora < 8 ||
+    hora >= horaFechamento ||
     (dataValor === dataLocalISO(agora) && hora <= horaAtual)
   ) {
     return false;
@@ -65,8 +111,7 @@ export const horarioPodeSerSelecionado = ({
 
   return !agendamentos.some(agendamento =>
     STATUS_ATIVOS.includes(agendamento.status) &&
-    dataAgendamento(agendamento) === dataValor &&
     agendamento.id !== idEditando &&
-    sobrepoeHorario(hora, duracao, agendamento)
+    sobrepoeHorario(dataValor, hora, duracao, agendamento)
   );
 };

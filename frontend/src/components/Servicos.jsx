@@ -3,6 +3,7 @@ import {
   criarDataLocal,
   dataAgendamento,
   dataLocalISO,
+  formatarHoraAgendamento as formatarHora,
   horarioPodeSerSelecionado as horarioDisponivel,
   horarioJaPassou,
   HORARIOS_SABADO,
@@ -14,14 +15,9 @@ import {
 import AtendimentoModal from './AtendimentoModal.jsx';
 import './Servicos.css';
 
-const API = 'http://localhost:3000/api';
+const API = '/api';
 
 const formatarData = (valor, opcoes) => criarDataLocal(valor).toLocaleDateString('pt-BR', opcoes);
-
-const formatarHora = (valor) => {
-  const hora = /^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})/.exec(String(valor));
-  return hora ? `${hora[2]}:${hora[3]}` : '--:--';
-};
 
 const formatarValor = (valor) => Number(valor).toLocaleString('pt-BR', {
   style: 'currency',
@@ -132,11 +128,6 @@ function Servicos() {
     [agendamentos, dataSelecionada]
   );
 
-  const agendamentosAtivosDoDia = useMemo(
-    () => agendamentosDoDia.filter(agendamento => STATUS_ATIVOS.includes(agendamento.status)),
-    [agendamentosDoDia]
-  );
-
   const horarioPodeSerSelecionado = useCallback((hora, dataValor, servicoId) => {
     return horarioDisponivel({
       hora,
@@ -157,8 +148,9 @@ function Servicos() {
     );
   }, [dataSelecionada, form.data, form.servicoId, horarioPodeSerSelecionado]);
 
-  const horarioSelecionadoNaGrade = (hora) => agendamentosAtivosDoDia.some(
-    agendamento => sobrepoeHorario(hora, 1, agendamento)
+  const horarioSelecionadoNaGrade = (hora) => agendamentos.some(
+    agendamento => STATUS_ATIVOS.includes(agendamento.status) &&
+      sobrepoeHorario(dataSelecionada, hora, 1, agendamento)
   );
 
   const alterarDataSelecionada = (quantidade) => {

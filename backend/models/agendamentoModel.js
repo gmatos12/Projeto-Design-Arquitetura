@@ -1,4 +1,5 @@
 const pool = require('../db');
+const { horariosSeSobrepoem } = require('../utils/horariosFuncionamento');
 
 // Busca todos os agendamentos
 const getAllAgendamentos = async () => {
@@ -99,15 +100,7 @@ const getOrdensServico = async () => {
 
 // Cria um novo agendamento
 const salvarAgendamento = async (agendamento, id = null) => {
-  const client = await pool.connect();
-
-  try {
-    await client.query('BEGIN');
-    await client.query(
-      'SELECT pg_advisory_xact_lock(hashtext($1))',
-      [agendamento.data_hora.slice(0, 10)]
-    );
-
+  return pool.transaction(async (client) => {
     let duracao = 1;
     if (agendamento.servico_catalogo_id != null) {
       const servico = await client.query(
@@ -134,7 +127,7 @@ const salvarAgendamento = async (agendamento, id = null) => {
     if (
       diaDaSemana === 0 ||
       horaInicio < 8 ||
-      horaInicio + duracao > horaFechamento ||
+      horaInicio >= horaFechamento ||
       Number(dataHora[5]) !== 0
     ) {
       const error = new Error('Horário fora do funcionamento da oficina.');
@@ -142,20 +135,27 @@ const salvarAgendamento = async (agendamento, id = null) => {
       throw error;
     }
 
-    const conflito = await client.query(
+    const agendamentosAtivos = await client.query(
       `SELECT a.id
+              , a.data_hora::text AS data_hora
+              , COALESCE(s.duracao_horas, 1) AS servico_duracao_horas
        FROM agendamentos a
        LEFT JOIN servicos_catalogo s ON s.id = a.servico_catalogo_id
        WHERE a.status IN ('AGENDADO', 'EM ANDAMENTO')
-         AND a.data_hora < ($1::timestamp + ($2::numeric * interval '1 hour'))
-         AND (a.data_hora + (COALESCE(s.duracao_horas, 1) * interval '1 hour')) > $1::timestamp
-         AND ($3::integer IS NULL OR a.id <> $3)
-       LIMIT 1
-       FOR UPDATE OF a`,
-      [agendamento.data_hora, duracao, id]
+         AND ($1::integer IS NULL OR a.id <> $1)`,
+      [id]
     );
 
-    if (conflito.rows.length) {
+    const conflito = agendamentosAtivos.rows.some(agendamentoExistente =>
+      horariosSeSobrepoem(
+        agendamento.data_hora,
+        duracao,
+        agendamentoExistente.data_hora,
+        agendamentoExistente.servico_duracao_horas
+      )
+    );
+
+    if (conflito) {
       const error = new Error('Esse horário já está ocupado por outro agendamento.');
       error.code = 'APPOINTMENT_CONFLICT';
       throw error;
@@ -195,18 +195,11 @@ const salvarAgendamento = async (agendamento, id = null) => {
       );
 
     if (id != null && !result.rows[0]) {
-      await client.query('ROLLBACK');
       return null;
     }
 
-    await client.query('COMMIT');
     return result.rows[0];
-  } catch (error) {
-    await client.query('ROLLBACK');
-    throw error;
-  } finally {
-    client.release();
-  }
+  });
 };
 
 const createAgendamento = (agendamento) => salvarAgendamento(agendamento);
@@ -230,10 +223,7 @@ const updateAgendamentoStatus = async (id, status) => {
 };
 
 const updateAtendimento = async (id, atendimento) => {
-  const client = await pool.connect();
-
-  try {
-    await client.query('BEGIN');
+  return pool.transaction(async (client) => {
     const result = await client.query(
       `UPDATE agendamentos
        SET status = $1, mecanico_id = $2, mao_de_obra = $3,
@@ -250,7 +240,6 @@ const updateAtendimento = async (id, atendimento) => {
     );
 
     if (!result.rows[0]) {
-      await client.query('ROLLBACK');
       return null;
     }
 
@@ -264,14 +253,8 @@ const updateAtendimento = async (id, atendimento) => {
       );
     }
 
-    await client.query('COMMIT');
     return { id: result.rows[0].id, itens_atendimento: atendimento.itens };
-  } catch (error) {
-    await client.query('ROLLBACK');
-    throw error;
-  } finally {
-    client.release();
-  }
+  });
 };
 
 module.exports = {
