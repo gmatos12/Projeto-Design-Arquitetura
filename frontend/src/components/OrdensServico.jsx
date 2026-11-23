@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import AtendimentoModal from './AtendimentoModal.jsx';
+import { filtrarOrdensServico } from './filtroOrdensServico.js';
 import './OrdensServico.css';
 
-const API = 'http://localhost:3000/api';
+const API = '/api';
 const FILTROS_SITUACAO = [
   { valor: 'TODAS', rotulo: 'Todas as situações' },
   { valor: 'AGENDADO', rotulo: 'Abertas' },
@@ -20,6 +21,7 @@ function OrdensServico() {
   const [ordens, setOrdens] = useState([]);
   const [mecanicos, setMecanicos] = useState([]);
   const [filtroSituacao, setFiltroSituacao] = useState('TODAS');
+  const [busca, setBusca] = useState('');
   const [ordemSelecionada, setOrdemSelecionada] = useState(null);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState('');
@@ -57,9 +59,7 @@ function OrdensServico() {
     carregarOrdens();
   }, [carregarOrdens]);
 
-  const ordensFiltradas = filtroSituacao === 'TODAS'
-    ? ordens
-    : ordens.filter(ordem => ordem.status === filtroSituacao);
+  const ordensFiltradas = filtrarOrdensServico(ordens, filtroSituacao, busca);
 
   return (
     <section className="ordens-servico">
@@ -68,18 +68,30 @@ function OrdensServico() {
           <h2>Ordens de Serviço</h2>
           <p>Atendimentos registrados pela oficina</p>
         </div>
-        <label className="ordens-servico-filtro" htmlFor="filtro-situacao-os">
-          <span className="visually-hidden">Filtrar ordens por situação</span>
-          <select
-            id="filtro-situacao-os"
-            value={filtroSituacao}
-            onChange={event => setFiltroSituacao(event.target.value)}
-          >
-            {FILTROS_SITUACAO.map(filtro => (
-              <option key={filtro.valor} value={filtro.valor}>{filtro.rotulo}</option>
-            ))}
-          </select>
-        </label>
+        <div className="ordens-servico-controles">
+          <label className="ordens-servico-busca" htmlFor="busca-ordens-servico">
+            <span className="visually-hidden">Buscar ordens pelo nome do cliente ou placa do veículo</span>
+            <input
+              id="busca-ordens-servico"
+              type="search"
+              value={busca}
+              onChange={event => setBusca(event.target.value)}
+              placeholder="Buscar por cliente ou placa"
+            />
+          </label>
+          <label className="ordens-servico-filtro" htmlFor="filtro-situacao-os">
+            <span className="visually-hidden">Filtrar ordens por situação</span>
+            <select
+              id="filtro-situacao-os"
+              value={filtroSituacao}
+              onChange={event => setFiltroSituacao(event.target.value)}
+            >
+              {FILTROS_SITUACAO.map(filtro => (
+                <option key={filtro.valor} value={filtro.valor}>{filtro.rotulo}</option>
+              ))}
+            </select>
+          </label>
+        </div>
       </header>
 
       {erro && (
@@ -94,9 +106,11 @@ function OrdensServico() {
           <p className="ordens-servico-vazio">Carregando ordens de serviço...</p>
         ) : ordensFiltradas.length === 0 ? (
           <p className="ordens-servico-vazio">
-            {filtroSituacao === 'TODAS'
-              ? 'Nenhuma ordem de serviço aberta ou em andamento.'
-              : `Nenhuma ordem ${filtroSituacao === 'AGENDADO' ? 'aberta' : 'em andamento'}.`}
+            {ordens.length > 0 && (busca.trim() || filtroSituacao !== 'TODAS')
+              ? 'Nenhuma ordem corresponde aos filtros selecionados.'
+              : filtroSituacao === 'TODAS'
+                ? 'Nenhuma ordem de serviço aberta ou em andamento.'
+                : `Nenhuma ordem ${filtroSituacao === 'AGENDADO' ? 'aberta' : 'em andamento'}.`}
           </p>
         ) : ordensFiltradas.map(ordem => (
           <article className="ordem-servico-card" key={ordem.id}>
