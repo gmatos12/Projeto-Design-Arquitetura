@@ -1,51 +1,84 @@
 # OficinaPro
 
-Sistema de gestão de agendamentos e serviços para oficina mecânica, disponível como aplicativo desktop para Windows. O app abre em uma janela própria, sem navegador, e usa um PostgreSQL embutido, sem Docker ou instalação de banco de dados.
+Sistema de gestão de agendamentos e serviços para oficina mecânica, distribuído como aplicativo desktop para Windows. A interface abre em uma janela própria, sem precisar de navegador.
 
-## Gerar o instalador do Windows
+## Usar o aplicativo instalado
 
-Na raiz do projeto, com Node.js 20.19 ou superior instalado:
+Se você recebeu o instalador do OficinaPro:
 
-```bash
-npm install
+1. Execute `OficinaPro Setup <versão>.exe`.
+2. Siga as etapas do instalador. Você pode escolher a pasta de instalação.
+3. Abra **OficinaPro** pelo menu Iniciar.
+4. Entre com as credenciais iniciais:
+   - Usuário: `admin`
+   - Senha: `oficina123`
+
+O aplicativo instalado não exige Node.js, Docker, uma instalação separada do PostgreSQL ou acesso à internet para funcionar.
+
+## Executar a partir do código-fonte
+
+Para executar ou criar o instalador a partir do código, use Windows 10/11 e instale o [Node.js 20.19 ou superior](https://nodejs.org/). Não é necessário instalar Docker ou configurar um servidor de banco de dados.
+
+1. Baixe e extraia o código-fonte do projeto.
+2. Abra o PowerShell na pasta extraída, onde está o arquivo `package.json`.
+3. Instale as dependências da aplicação e do frontend:
+
+   ```powershell
+   npm ci
+   npm --prefix frontend ci
+   ```
+
+4. Execute a aplicação:
+
+   ```powershell
+   npm run desktop
+   ```
+
+Esse comando compila o frontend e abre o app no Electron. Na primeira execução, mantenha o computador conectado à internet para baixar as dependências.
+
+### Criar o instalador do Windows
+
+Com as dependências instaladas conforme os passos acima, execute na pasta raiz do projeto:
+
+```powershell
 npm run dist
 ```
 
-O instalador será criado na pasta `dist-installer`. Depois de instalado, o OficinaPro pode ser aberto pelo menu Iniciar e não precisa de Node.js, Docker ou acesso à internet para funcionar.
+O instalador será gerado em `dist-installer`, com um nome como `OficinaPro Setup 1.0.5.exe`.
 
-Para executar o aplicativo sem gerar o instalador:
+## Executar em modo de desenvolvimento
 
-```bash
-npm run desktop
+Para trabalhar no frontend e na API separadamente, abra o PowerShell na pasta raiz do projeto e instale as dependências:
+
+```powershell
+npm --prefix backend ci
+npm --prefix frontend ci
 ```
 
-## Dados locais
+Em um terminal na pasta raiz, inicie a API:
 
-O banco de dados é criado automaticamente e salvo no perfil do usuário do Windows, dentro de `%APPDATA%\OficinaPro\dados`. Desinstalar ou atualizar o aplicativo não remove esses dados. Para fazer backup, feche o app e copie essa pasta para um local seguro.
-
-O banco usado anteriormente pelo Docker/PostgreSQL não é apagado, mas os dados dele não são importados automaticamente para o novo aplicativo.
-
-## Desenvolvimento
-
-Para iniciar a API:
-
-```bash
-cd backend
-npm install
-node server.js
+```powershell
+node backend/server.js
 ```
 
-Em outro terminal, inicie o frontend:
+Em outro terminal, também na pasta raiz, inicie o frontend:
 
-```bash
-cd frontend
-npm install
-npm run dev
+```powershell
+npm --prefix frontend run dev
 ```
 
-O frontend de desenvolvimento encaminha as chamadas da API para `http://localhost:3000`.
+O Vite disponibiliza o endereço local no terminal e encaminha as chamadas `/api` para a API em `http://localhost:3000`. Mantenha os dois processos em execução enquanto desenvolve.
 
-## Acesso ao sistema
+## Banco de dados e arquivos locais
 
-- Usuário: `admin`
-- Senha: `oficina123`
+O aplicativo usa **PGlite**, uma versão incorporada do PostgreSQL. No aplicativo Electron, os dados ficam no perfil do usuário do Windows, em `%APPDATA%\OficinaPro\dados`; não é necessário iniciar um servidor PostgreSQL nem o Docker Compose para usá-lo. Ao iniciar a API diretamente no modo de desenvolvimento, o banco fica por padrão em `backend/data`.
+
+Atualizar ou desinstalar o aplicativo não remove essa pasta. Para fazer backup, feche o OficinaPro e copie `%APPDATA%\OficinaPro\dados` para um local seguro. Os dados existentes no banco PostgreSQL usado anteriormente com Docker não são importados automaticamente.
+
+## Tecnologias
+
+- React e Vite: interface.
+- Node.js e Express: API local.
+- Electron: aplicativo desktop para Windows.
+- PGlite: banco PostgreSQL incorporado.
+- electron-builder com NSIS: geração do instalador.
